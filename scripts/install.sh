@@ -108,6 +108,7 @@ install_configs() {
     link_config rofi
     link_config dunst
     link_config nwg-dock-hyprland
+    link_config kitty
 
     chmod +x "$REPO/hypr/scripts"/*.sh "$REPO/scripts"/*.sh
     chmod +x "$REPO/waybar/scripts"/*.sh "$REPO/waybar/scripts"/*.py 2>/dev/null || true
