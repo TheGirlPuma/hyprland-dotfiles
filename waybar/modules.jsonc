@@ -21,10 +21,17 @@
         "sort-by": "number"
     },
 
-    "custom/new-workspace": {
+    // Neuer Desktop auf genau dem Monitor, auf dem geklickt wurde
+    "custom/new-workspace#msi": {
         "format": "+",
         "tooltip": "Neuer Desktop (Strg+Super+D)",
-        "on-click": "hyprctl dispatch workspace empty"
+        "on-click": "hyprctl --batch 'dispatch focusmonitor DP-1; dispatch workspace empty'"
+    },
+
+    "custom/new-workspace#dell": {
+        "format": "+",
+        "tooltip": "Neuer Desktop (Strg+Super+D)",
+        "on-click": "hyprctl --batch 'dispatch focusmonitor HDMI-A-1; dispatch workspace empty'"
     },
 
     "custom/media": {

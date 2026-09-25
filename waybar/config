@@ -10,7 +10,7 @@
         "spacing": 0,
 
         "modules-left": ["custom/launcher", "hyprland/window"],
-        "modules-center": ["hyprland/workspaces", "custom/new-workspace"],
+        "modules-center": ["hyprland/workspaces", "custom/new-workspace#msi"],
         "modules-right": [
             "custom/media",
             "custom/minimized",
@@ -33,7 +33,7 @@
         "spacing": 0,
 
         "modules-left": ["custom/launcher", "hyprland/window"],
-        "modules-center": ["hyprland/workspaces"],
+        "modules-center": ["hyprland/workspaces", "custom/new-workspace#dell"],
         "modules-right": ["clock"]
     }
 ]
