@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Tokyo macOS
+Description=macOS-Login im Tokyo-Night-Look der Hyprland-Dotfiles
+Author=sabi
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

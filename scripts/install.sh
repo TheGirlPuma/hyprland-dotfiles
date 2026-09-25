@@ -121,6 +121,10 @@ install_configs() {
 
     "$REPO/scripts/apply-theme.sh"
 
+    echo ""
+    echo "Hinweis: Login-Bildschirm im gleichen Look (einmalig, braucht sudo):"
+    echo "  $REPO/scripts/install-sddm-theme.sh"
+
     if [[ -x "$REPO/hypr/scripts/install-gaming-performance.sh" ]]; then
         echo ""
         echo "Hinweis: Einmalig für GPU-Max ohne Passwort:"
