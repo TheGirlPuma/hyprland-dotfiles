@@ -8,7 +8,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 PACKAGES=(
     # Hyprland
-    hyprland hyprlock hypridle hyprpaper hyprpolkitagent
+    hyprland hyprlock hyprpaper hyprpolkitagent
     # Leiste, Dock & Launcher
     waybar nwg-dock-hyprland rofi wlogout
     # Theme-Werkzeuge (Qt/Kvantum, GTK)
