@@ -148,7 +148,7 @@
     "custom/power": {
         "format": "⏻",
         "tooltip": "Power",
-        "on-click": "wlogout"
+        "on-click": "qs -c dock ipc call power toggle"
     },
 
     "custom/help": {

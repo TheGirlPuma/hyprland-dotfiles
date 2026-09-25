@@ -10,7 +10,7 @@ PACKAGES=(
     # Hyprland
     hyprland hyprlock hyprpaper hyprpolkitagent
     # Leiste, Dock & Launcher
-    waybar quickshell rofi wlogout
+    waybar quickshell rofi
     # Theme-Werkzeuge (Qt/Kvantum, GTK)
     qt6ct kvantum nwg-look inter-font
     # Terminal & Dateien

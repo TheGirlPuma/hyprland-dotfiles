@@ -102,6 +102,12 @@ ShellRoot {
 
     readonly property real baseRowWidth: apps.length * iconSize + Math.max(0, apps.length - 1) * spacing + (hasSeparator ? separatorWidth + spacing : 0)
 
+    PowerMenu {
+        screenName: root.dockScreen
+        textColor: root.textColor
+        accent: root.accent
+    }
+
     Variants {
         model: Quickshell.screens.filter(s => s.name === root.dockScreen)
 
