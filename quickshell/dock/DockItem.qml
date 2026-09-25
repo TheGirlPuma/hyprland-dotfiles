@@ -140,8 +140,8 @@ Item {
     }
 
     // Über Hyprland statt Wayland-Aktivierung (die ignoriert Hyprland ohne focus_on_activate).
-    // focuswindow wechselt auch Desktop/Monitor; minimierte Fenster kommen auf den
-    // aktuellen Desktop des geklickten Monitors zurück.
+    // Fenster auf dem anderen Monitor oder minimierte wandern auf den aktuellen Desktop
+    // des Monitors, dessen Dock geklickt wurde.
     function show(toplevel) {
         const hypr = Hyprland.toplevels.values.find(t => t.wayland === toplevel);
         if (!hypr) {
@@ -150,7 +150,9 @@ Item {
         }
         const addr = "address:" + (hypr.address.startsWith("0x") ? hypr.address : "0x" + hypr.address);
         const ws = hypr.workspace;
-        if (ws && ws.name.startsWith("special:")) {
+        const minimized = ws && ws.name.startsWith("special:");
+        const otherMonitor = hypr.monitor && screenName && hypr.monitor.name !== screenName;
+        if (minimized || otherMonitor) {
             const mon = Hyprland.monitors.values.find(m => m.name === screenName) ?? Hyprland.focusedMonitor;
             if (mon && mon.activeWorkspace)
                 Hyprland.dispatch("movetoworkspacesilent " + mon.activeWorkspace.id + "," + addr);
