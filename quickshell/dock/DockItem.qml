@@ -5,6 +5,7 @@ Item {
     id: item
 
     required property var app
+    property string iconName: ""
     property int baseSize: 48
     property real scaleFactor: 1
     property color accent: "#7aa2f7"
@@ -29,7 +30,7 @@ Item {
     Image {
         id: icon
         anchors.fill: parent
-        source: Quickshell.iconPath(item.app.entry ? item.app.entry.icon : item.app.id, "application-x-executable")
+        source: Quickshell.iconPath(item.iconName || (item.app.entry ? item.app.entry.icon : item.app.id), "application-x-executable")
         sourceSize.width: item.baseSize * 2
         sourceSize.height: item.baseSize * 2
         smooth: true

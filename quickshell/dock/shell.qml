@@ -19,6 +19,11 @@ ShellRoot {
     readonly property real magnification: 0.65   // Icon unter der Maus wird 65 % größer
     readonly property real magnifySigma: 70       // Breite der Vergrößerungswelle in px
 
+    // Eigene Icons pro App (Desktop-ID in Kleinbuchstaben → Icon-Name)
+    readonly property var iconOverrides: ({
+            "org.kde.dolphin": "folder-blue"
+        })
+
     // Tokyo Night
     readonly property color bgColor: Qt.rgba(26 / 255, 27 / 255, 38 / 255, 0.5)
     readonly property color borderColor: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.14)
@@ -242,6 +247,7 @@ ShellRoot {
                                 DockItem {
                                     anchors.bottom: parent.bottom
                                     app: slot.modelData
+                                    iconName: root.iconOverrides[slot.modelData.key] ?? ""
                                     baseSize: root.iconSize
                                     accent: root.accent
                                     textColor: root.textColor
