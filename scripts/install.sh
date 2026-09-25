@@ -29,8 +29,6 @@ PACKAGES=(
     grim slurp hyprshot
     # Skripte
     jq
-    # Corsair (in hyprland.conf Autostart)
-    ckb-next
     # Waybar-Icons
     ttf-jetbrains-mono-nerd noto-fonts-emoji
 )
@@ -61,7 +59,7 @@ install_packages() {
     fi
 
     echo "=== Pakete installieren (${#PACKAGES[@]} Stück) ==="
-    sudo pacman -Syu --needed --noconfirm "${PACKAGES[@]}"
+    sudo pacman -S --needed "${PACKAGES[@]}"
 
     local aur_helper
     aur_helper="$(command -v paru || command -v yay || true)"
