@@ -101,7 +101,8 @@
         "interval": 1,
         "format": "{}",
         "tooltip": true,
-        "on-click": "pavucontrol",
+        "on-click": "qs -c dock ipc call audio toggle",
+        "on-click-middle": "pavucontrol",
         "on-click-right": "~/.config/waybar/scripts/soundbar-volume.sh mute",
         "on-scroll-up": "~/.config/waybar/scripts/soundbar-volume.sh vol-up",
         "on-scroll-down": "~/.config/waybar/scripts/soundbar-volume.sh vol-down"

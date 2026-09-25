@@ -1,11 +1,13 @@
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 
 Item {
     id: item
 
     required property var app
     property string iconName: ""
+    property string screenName: ""
     property int baseSize: 48
     property real scaleFactor: 1
     property color accent: "#7aa2f7"
@@ -118,7 +120,10 @@ Item {
         }
     }
 
+    // Neue Fenster öffnen auf dem Monitor, dessen Dock geklickt wurde
     function launch() {
+        if (screenName)
+            Hyprland.dispatch("focusmonitor " + screenName);
         if (app.entry)
             app.entry.execute();
         else

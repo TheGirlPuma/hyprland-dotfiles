@@ -11,7 +11,8 @@ ShellRoot {
     id: root
 
     // ── Einstellungen ──
-    readonly property string dockScreen: "DP-1"
+    readonly property var dockScreens: ["DP-1", "HDMI-A-1"]
+    readonly property string mainScreen: "DP-1"   // Power- und Ton-Menü
     readonly property int iconSize: 48
     readonly property int spacing: 6
     readonly property int pad: 8
@@ -103,13 +104,19 @@ ShellRoot {
     readonly property real baseRowWidth: apps.length * iconSize + Math.max(0, apps.length - 1) * spacing + (hasSeparator ? separatorWidth + spacing : 0)
 
     PowerMenu {
-        screenName: root.dockScreen
+        screenName: root.mainScreen
+        textColor: root.textColor
+        accent: root.accent
+    }
+
+    AudioMenu {
+        screenName: root.mainScreen
         textColor: root.textColor
         accent: root.accent
     }
 
     Variants {
-        model: Quickshell.screens.filter(s => s.name === root.dockScreen)
+        model: Quickshell.screens.filter(s => root.dockScreens.includes(s.name))
 
         PanelWindow {
             id: win
@@ -253,6 +260,7 @@ ShellRoot {
                                 DockItem {
                                     anchors.bottom: parent.bottom
                                     app: slot.modelData
+                                    screenName: win.modelData.name
                                     iconName: root.iconOverrides[slot.modelData.key] ?? ""
                                     baseSize: root.iconSize
                                     accent: root.accent

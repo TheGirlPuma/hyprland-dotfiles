@@ -39,7 +39,7 @@ Super+Shift+M · Desktop → anderer Monitor
 Super+Shift+Alt+←/→ · Desktop → HDMI / DP
 
 ── Audio & Zwischenablage ──
-Super+Shift+A · Audio-Ausgang wählen
+Super+Shift+A · Ton-Menü (Ausgabe, Lautstärke)
 Super+Shift+V · Zwischenablage-Historie
 Media-Tasten · Lautstärke, Play/Pause
 
