@@ -58,14 +58,25 @@ install_packages() {
         exit 1
     fi
 
-    echo "=== Pakete installieren (${#PACKAGES[@]} Stück) ==="
-    sudo pacman -S --needed "${PACKAGES[@]}"
+    # Nur fehlende Pakete — installierte werden nicht angefasst (kein Teil-Upgrade).
+    # Systemupdate separat: scripts/update-system.sh
+    local missing
+    mapfile -t missing < <(pacman -T "${PACKAGES[@]}" || true)
+    if (( ${#missing[@]} )); then
+        echo "=== Fehlende Pakete installieren: ${missing[*]} ==="
+        sudo pacman -S --needed "${missing[@]}"
+    else
+        echo "Alle Repo-Pakete schon installiert."
+    fi
 
     local aur_helper
     aur_helper="$(command -v paru || command -v yay || true)"
     if [[ -n "$aur_helper" ]]; then
-        echo "=== AUR-Pakete (${#AUR_PACKAGES[@]} Stück) ==="
-        "$aur_helper" -S --needed "${AUR_PACKAGES[@]}"
+        mapfile -t missing < <(pacman -T "${AUR_PACKAGES[@]}" || true)
+        if (( ${#missing[@]} )); then
+            echo "=== AUR-Pakete installieren: ${missing[*]} ==="
+            "$aur_helper" -S --needed "${missing[@]}"
+        fi
     else
         echo "Hinweis: paru/yay fehlt — AUR-Pakete manuell installieren: ${AUR_PACKAGES[*]}"
     fi
