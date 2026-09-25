@@ -3,12 +3,22 @@
 NOTE_CLASS="shortcuts-sticky"
 NOTE_FILE="$HOME/.config/hypr/shortcuts-sticky.txt"
 NOTE_W=440
-NOTE_H=580
-NOTE_Y=54
+NOTE_H=620
+NOTE_Y=40
 NOTE_MARGIN=16
 
-# Oben rechts auf DP-1, unter dem Hilfe-Icon in der Waybar
-read -r mon_x mon_w <<< "$(hyprctl monitors -j | jq -r '.[] | select(.name == "DP-1") | "\(.x) \(.width)"')"
+# Monitor unter dem Mauszeiger (Waybar-Klick oder Shortcut von dort)
+cursor_x=$(hyprctl cursorpos -j | jq '.x')
+read -r mon_x mon_w mon_name <<< "$(
+    hyprctl monitors -j | jq -r --argjson cx "$cursor_x" '
+        .[] | select(.x <= $cx and ($cx < .x + .width)) | "\(.x) \(.width) \(.name)"
+    ' | head -1
+)"
+
+if [[ -z "$mon_name" ]]; then
+    read -r mon_x mon_w mon_name <<< "$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | "\(.x) \(.width) \(.name)"')"
+fi
+
 NOTE_X=$((mon_x + mon_w - NOTE_W - NOTE_MARGIN))
 
 # Erneut öffnen = schließen
@@ -29,11 +39,11 @@ kitty --class "$NOTE_CLASS" \
     -o hide_window_decorations=no \
     /bin/sh -c "cat '$NOTE_FILE'; exec sleep infinity" &
 
-# Position nach dem Start setzen (oben rechts, nicht mittig)
 (
     sleep 0.35
     addr=$(hyprctl clients -j | jq -r --arg c "$NOTE_CLASS" '.[] | select(.class == $c) | .address' | head -1)
     if [[ -n "$addr" && "$addr" != "null" ]]; then
+        hyprctl dispatch focusmonitor "$mon_name"
         hyprctl dispatch focuswindow "address:$addr"
         hyprctl dispatch moveactive exact "$NOTE_X" "$NOTE_Y"
     fi

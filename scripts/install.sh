@@ -8,7 +8,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 PACKAGES=(
     # Hyprland
-    hyprland hypridle hyprlock hyprpaper hyprpolkitagent
+    hyprland hyprlock hyprpaper hyprpolkitagent
     # Bar & Launcher
     waybar rofi wlogout
     # Terminal & Dateien
@@ -19,8 +19,10 @@ PACKAGES=(
     wl-clipboard cliphist
     # Audio (Waybar + Media-Keys)
     pipewire pipewire-pulse wireplumber pavucontrol playerctl
-    # Netzwerk, Bluetooth, Akku (Waybar-Module)
-    networkmanager bluez bluez-utils blueman upower
+    # Netzwerk, Bluetooth (Waybar-Module)
+    networkmanager bluez bluez-utils blueman
+    # Performance & Monitoring (Gaming-Desktop)
+    power-profiles-daemon lm_sensors
     # Screenshots
     grim slurp hyprshot
     # Skripte
@@ -28,7 +30,7 @@ PACKAGES=(
     # Corsair (in hyprland.conf Autostart)
     ckb-next
     # Waybar-Icons
-    ttf-jetbrains-mono-nerd noto-fonts-emoji
+    ttf-jetbrains-mono-nerd noto-fonts-emoji papirus-icon-theme
 )
 
 usage() {
@@ -80,7 +82,14 @@ install_configs() {
     link_config rofi
 
     chmod +x "$REPO/hypr/scripts"/*.sh "$REPO/scripts"/*.sh
+    chmod +x "$REPO/waybar/scripts"/*.sh "$REPO/waybar/scripts"/*.py 2>/dev/null || true
     echo "Skripte ausführbar gemacht."
+
+    if [[ -x "$REPO/hypr/scripts/install-gaming-performance.sh" ]]; then
+        echo ""
+        echo "Hinweis: Einmalig für GPU-Max ohne Passwort:"
+        echo "  ~/.config/hypr/scripts/install-gaming-performance.sh"
+    fi
 }
 
 MODE="${1:-all}"

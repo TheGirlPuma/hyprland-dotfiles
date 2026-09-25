@@ -1,22 +1,21 @@
 #!/bin/bash
+# Nur PipeWire — kein paralleles amixer (verhindert desync + Waybar-Sprünge).
 
 case "$1" in
-    vol-up)
-        amixer -c 4 set PCM 5%+ unmute >/dev/null 2>&1
-        amixer -c 5 set PCM 5%+ unmute >/dev/null 2>&1
-        wpctl set-volume @DEFAULT_SINK@ 5%+
-        notify-send "♪ ▲" "+5%" -t 700
-        ;;
-    vol-down)
-        amixer -c 4 set PCM 5%- unmute >/dev/null 2>&1
-        amixer -c 5 set PCM 5%- unmute >/dev/null 2>&1
-        wpctl set-volume @DEFAULT_SINK@ 5%-
-        notify-send "♪ ▼" "-5%" -t 700
+    vol-up|vol-down)
+        if wpctl status 2>/dev/null | grep -q '\*.*Soundbar 5\.1 Speakers'; then
+            exec ~/.config/waybar/scripts/soundbar-volume.sh "$1"
+        fi
+        if [[ "$1" == vol-up ]]; then
+            wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+            notify-send "♪ ▲" "+5%" -t 700
+        else
+            wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+            notify-send "♪ ▼" "-5%" -t 700
+        fi
         ;;
     mute)
-        amixer -c 4 set PCM toggle >/dev/null 2>&1
-        amixer -c 5 set PCM toggle >/dev/null 2>&1
-        wpctl set-mute @DEFAULT_SINK@ toggle
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
         notify-send "🔇 Mute" -t 800
         ;;
     play-pause)

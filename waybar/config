@@ -4,19 +4,45 @@
     "output": ["DP-1", "HDMI-A-1"],
     "layer": "top",
     "position": "top",
-    "height": 50,
+    "height": 34,
+    "spacing": 0,
 
-    "modules-left": ["custom/launcher", "hyprland/workspaces", "custom/new-workspace", "hyprland/window", "hyprland/window#hdmi"],
-    "modules-center": ["clock", "custom/media"],
-    "modules-right": ["custom/help", "pulseaudio", "network", "cpu", "memory", "battery", "bluetooth", "tray", "custom/power"],
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "custom/new-workspace",
+        "custom/sep",
+        "wlr/taskbar"
+    ],
+    "modules-center": [
+        "clock",
+        "custom/sep",
+        "custom/media"
+    ],
+    "modules-right": [
+        "custom/minimized",
+        "custom/sep",
+        "custom/soundbar",
+        "custom/headset",
+        "custom/sep",
+        "custom/gpu",
+        "cpu",
+        "memory",
+        "custom/sep",
+        "network",
+        "bluetooth",
+        "custom/sep",
+        "custom/help",
+        "tray",
+        "custom/power"
+    ],
 
     "custom/launcher": {
         "output": ["DP-1"],
         "format": "󰀻",
-        "tooltip": "Apps öffnen (Super + D)",
-        "on-click": "rofi -show drun -theme ~/.config/rofi/spotlight-dark.rasi",
-        "on-click-right": "pkill rofi",
-        "class": "launcher"
+        "tooltip": "Apps (Super+D)",
+        "on-click": "rofi -replace -show drun -theme ~/.config/rofi/spotlight-dark.rasi",
+        "on-click-right": "pkill rofi"
     },
 
     "hyprland/workspaces": {
@@ -24,9 +50,7 @@
         "all-outputs": true,
         "format": "{name}",
         "sort-by": "number",
-        "persistent-workspaces": {
-            "*": 2
-        }
+        "persistent-workspaces": { "*": 2 }
     },
 
     "custom/new-workspace": {
@@ -36,88 +60,135 @@
         "on-click": "hyprctl dispatch workspace empty"
     },
 
+    "custom/sep": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "wlr/taskbar": {
+        "output": ["DP-1"],
+        "all-outputs": true,
+        "active-first": true,
+        "format": "{icon}",
+        "icon-size": 16,
+        "icon-theme": "Adwaita",
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "on-click-right": "minimize"
+    },
+
+    "custom/minimized": {
+        "output": ["DP-1"],
+        "exec": "~/.config/waybar/scripts/minimized-btn.sh",
+        "return-type": "json",
+        "interval": 1,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "hyprctl dispatch togglespecialworkspace minimized"
+    },
+
     "custom/help": {
         "output": ["DP-1"],
         "format": "󰘥",
-        "tooltip": "Shortcuts-Haftnotiz (Super+H)",
+        "tooltip": "Shortcuts (Super+H)",
         "on-click": "~/.config/hypr/scripts/shortcuts-help.sh"
-    },
-
-    "hyprland/window": {
-        "output": ["DP-1"],
-        "format": "  {}  ",
-        "max-length": 60
-    },
-
-    "hyprland/window#hdmi": {
-        "output": ["HDMI-A-1"],
-        "format": "  {}  ",
-        "max-length": 50
     },
 
     "clock": {
         "output": ["DP-1"],
         "format": "{:%H:%M}",
-        "interval": 60
+        "interval": 30,
+        "tooltip-format": "{:%A, %d.%m.%Y}"
     },
 
     "custom/media": {
         "output": ["DP-1"],
-        "exec": "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null || echo 'No media'",
-        "format": "  {}",
-        "max-length": 40,
+        "interval": 3,
+        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
+        "exec": "playerctl metadata --format '{{artist}} – {{title}}' 2>/dev/null",
+        "format": " {}",
+        "max-length": 32,
         "on-click": "playerctl play-pause"
     },
 
-    "pulseaudio": {
+    "custom/soundbar": {
         "output": ["DP-1"],
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟",
-        "format-icons": ["", "", ""],
-        "tooltip-format": "{desc}",
+        "exec": "~/.config/waybar/scripts/soundbar-volume.sh",
+        "return-type": "json",
+        "interval": 1,
+        "format": "{}",
+        "tooltip": true,
         "on-click": "pavucontrol",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "class": "audio"
+        "on-click-right": "~/.config/waybar/scripts/soundbar-volume.sh mute",
+        "on-scroll-up": "~/.config/waybar/scripts/soundbar-volume.sh vol-up",
+        "on-scroll-down": "~/.config/waybar/scripts/soundbar-volume.sh vol-down"
+    },
+
+    "custom/headset": {
+        "output": ["DP-1"],
+        "exec": "~/.config/waybar/scripts/hs80-battery.py",
+        "return-type": "json",
+        "interval": 30,
+        "format": "󰋎{text}",
+        "tooltip": true
     },
 
     "network": {
         "output": ["DP-1"],
-        "format-wifi": "",
+        "format-wifi": "󰤨",
         "format-ethernet": "󰈀",
-        "format-disconnected": "󰤭"
+        "format-disconnected": "󰤭",
+        "tooltip-format": "{ifname} · {ipaddr}/{cidr}"
+    },
+
+    "custom/gpu": {
+        "output": ["DP-1"],
+        "exec": "~/.config/waybar/scripts/gpu-temp.sh",
+        "return-type": "json",
+        "interval": 5,
+        "format": "󰾆{}",
+        "tooltip": true
     },
 
     "cpu": {
         "output": ["DP-1"],
-        "format": " {usage}%"
+        "interval": 5,
+        "format": "󰻠{usage}%",
+        "tooltip-format": "CPU {usage}%"
     },
 
     "memory": {
         "output": ["DP-1"],
-        "format": " {percentage}%"
-    },
-
-    "battery": {
-        "output": ["DP-1"],
-        "format": "{capacity}% {icon}",
-        "format-icons": ["", "", "", "", ""]
+        "interval": 5,
+        "format": "󰍛{percentage}%",
+        "tooltip-format": "RAM {percentage}%"
     },
 
     "bluetooth": {
         "output": ["DP-1"],
-        "format": "",
-        "format-connected": ""
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-on": "󰂯",
+        "format-connected": "󰂯",
+        "tooltip-format-on": "Keine Geräte",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/waybar/scripts/bt-menu.sh",
+        "on-click-right": "blueman-manager"
     },
 
     "tray": {
         "output": ["DP-1"],
-        "spacing": 10,
-        "icon-size": 18
+        "spacing": 6,
+        "icon-size": 14
     },
 
     "custom/power": {
         "output": ["DP-1"],
         "format": "⏻",
+        "tooltip": "Power",
         "on-click": "wlogout"
     }
 }

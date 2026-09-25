@@ -1,0 +1,5 @@
+# Override openlinkhub ownership for HS80 hidraw nodes.
+# Must load after 99-openlinkhub.rules -> installed as 100-corsair-hs80-hid.rules
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="0a97", OWNER="root", GROUP="audio", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="0a73", OWNER="root", GROUP="audio", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="0a96", OWNER="root", GROUP="audio", MODE="0660", TAG+="uaccess"
