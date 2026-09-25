@@ -136,6 +136,25 @@ Item {
     function focusNext() {
         const wins = app.windows;
         const current = wins.findIndex(w => w.activated);
-        wins[(current + 1) % wins.length].activate();
+        show(wins[(current + 1) % wins.length]);
+    }
+
+    // Über Hyprland statt Wayland-Aktivierung (die ignoriert Hyprland ohne focus_on_activate).
+    // focuswindow wechselt auch Desktop/Monitor; minimierte Fenster kommen auf den
+    // aktuellen Desktop des geklickten Monitors zurück.
+    function show(toplevel) {
+        const hypr = Hyprland.toplevels.values.find(t => t.wayland === toplevel);
+        if (!hypr) {
+            toplevel.activate();
+            return;
+        }
+        const addr = "address:" + (hypr.address.startsWith("0x") ? hypr.address : "0x" + hypr.address);
+        const ws = hypr.workspace;
+        if (ws && ws.name.startsWith("special:")) {
+            const mon = Hyprland.monitors.values.find(m => m.name === screenName) ?? Hyprland.focusedMonitor;
+            if (mon && mon.activeWorkspace)
+                Hyprland.dispatch("movetoworkspacesilent " + mon.activeWorkspace.id + "," + addr);
+        }
+        Hyprland.dispatch("focuswindow " + addr);
     }
 }
