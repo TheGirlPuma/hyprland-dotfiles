@@ -5,15 +5,15 @@
  *******************************************************************************/
 
 * {
-    font:   "Montserrat 14";
+    font:   "Inter 14";
 
-    bg0:    #242424E1;
-    bg1:    #7E7E7E80;
-    bg2:    #551999E6; /* Purple bar highlight  */
+    bg0:    #1A1B26D9;
+    bg1:    #41486880;
+    bg2:    #7AA2F7CC; /* Tokyo Night Blau */
 
-    fg0:    #DEDEDE;
-    fg1:    #FFFFFF;
-    fg2:    #DEDEDE80;
+    fg0:    #C0CAF5;
+    fg1:    #1A1B26;
+    fg2:    #9AA5CE80;
 
     background-color:   transparent;
     text-color:         @fg0;
@@ -28,11 +28,11 @@ window {
 
     location:       center;
     width:          840;
-    border-radius:  8;
+    border-radius:  14;
 }
 
 inputbar {
-    font:       "Montserrat 16";
+    font:       "Inter 16";
     padding:    12px;
     spacing:    12px;
     children:   [ icon-search, entry ];
@@ -66,6 +66,7 @@ textbox {
 }
 
 listview {
+    padding:    6px;
     lines:      10;
     columns:    1;
 
@@ -76,6 +77,7 @@ listview {
 
 element {
     padding:            8px 16px;
+    border-radius:      8px;
     spacing:            16px;
     background-color:   transparent;
 }

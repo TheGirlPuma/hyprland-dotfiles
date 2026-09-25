@@ -1,0 +1,153 @@
+{
+    "custom/launcher": {
+        "format": "",
+        "tooltip": "Apps (Super+D)",
+        "on-click": "rofi -replace -show drun -theme ~/.config/rofi/spotlight-dark.rasi",
+        "on-click-right": "pkill rofi"
+    },
+
+    // Wie das App-Menü bei macOS: Name der aktiven App
+    "hyprland/window": {
+        "format": "{initialTitle}",
+        "max-length": 40,
+        "separate-outputs": true,
+        "tooltip-format": "{title}"
+    },
+
+    "hyprland/workspaces": {
+        "all-outputs": false,
+        "format": "{icon}",
+        "format-icons": { "active": "", "default": "", "empty": "" },
+        "sort-by": "number",
+        "persistent-workspaces": { "DP-1": [1, 2] }
+    },
+
+    "custom/new-workspace": {
+        "format": "+",
+        "tooltip": "Neuer Desktop (Strg+Super+D)",
+        "on-click": "hyprctl dispatch workspace empty"
+    },
+
+    "custom/media": {
+        "interval": 3,
+        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
+        "exec": "playerctl metadata --format '{{artist}} – {{title}}' 2>/dev/null",
+        "format": "󰝚 {}",
+        "max-length": 36,
+        "on-click": "playerctl play-pause"
+    },
+
+    "custom/minimized": {
+        "exec": "~/.config/waybar/scripts/minimized-btn.sh",
+        "return-type": "json",
+        "interval": 1,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "hyprctl dispatch togglespecialworkspace minimized"
+    },
+
+    "tray": {
+        "spacing": 8,
+        "icon-size": 15
+    },
+
+    // CPU/GPU/RAM ausklappbar: Maus über das Chip-Icon
+    "group/stats": {
+        "orientation": "horizontal",
+        "drawer": { "transition-duration": 250, "transition-left-to-right": false },
+        "modules": ["custom/stats-icon", "custom/gpu", "cpu", "memory"]
+    },
+
+    "custom/stats-icon": {
+        "format": "󰍛",
+        "tooltip": "System (Maus drüber)"
+    },
+
+    "custom/gpu": {
+        "exec": "~/.config/waybar/scripts/gpu-temp.sh",
+        "return-type": "json",
+        "interval": 5,
+        "format": "󰾆 {}",
+        "tooltip": true
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "󰻠 {usage}%"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰘚 {percentage}%"
+    },
+
+    "custom/headset": {
+        "exec": "~/.config/waybar/scripts/hs80-battery.py",
+        "return-type": "json",
+        "interval": 30,
+        "format": "󰋎{text}",
+        "tooltip": true
+    },
+
+    "custom/soundbar": {
+        "exec": "~/.config/waybar/scripts/soundbar-volume.sh",
+        "return-type": "json",
+        "interval": 1,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "pavucontrol",
+        "on-click-right": "~/.config/waybar/scripts/soundbar-volume.sh mute",
+        "on-scroll-up": "~/.config/waybar/scripts/soundbar-volume.sh vol-up",
+        "on-scroll-down": "~/.config/waybar/scripts/soundbar-volume.sh vol-down"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format-on": "Keine Geräte",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/waybar/scripts/bt-menu.sh",
+        "on-click-right": "blueman-manager"
+    },
+
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format": "{ifname} · {ipaddr}/{cidr}"
+    },
+
+    // macOS-Format: Do. 25. Sep. 14:30
+    "clock": {
+        "format": "{:%a. %d. %b. %H:%M}",
+        "locale": "de_DE.UTF-8",
+        "interval": 30,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "format": { "today": "<span color='#7aa2f7'><b>{}</b></span>" }
+        }
+    },
+
+    // Power-Knopf, Hilfe klappt daneben aus
+    "group/session": {
+        "orientation": "horizontal",
+        "drawer": { "transition-duration": 250, "transition-left-to-right": false },
+        "modules": ["custom/power", "custom/help"]
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": "Power",
+        "on-click": "wlogout"
+    },
+
+    "custom/help": {
+        "format": "󰘥",
+        "tooltip": "Shortcuts (Super+H)",
+        "on-click": "~/.config/hypr/scripts/shortcuts-help.sh"
+    }
+}

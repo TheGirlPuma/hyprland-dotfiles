@@ -1,194 +1,39 @@
-{
-    "@import": "mocha.css",
+// Zwei Leisten: volle auf DP-1, schlanke auf HDMI-A-1.
+// Module stehen in modules.jsonc.
+[
+    {
+        "include": ["~/.config/waybar/modules.jsonc"],
+        "output": "DP-1",
+        "layer": "top",
+        "position": "top",
+        "height": 28,
+        "spacing": 0,
 
-    "output": ["DP-1", "HDMI-A-1"],
-    "layer": "top",
-    "position": "top",
-    "height": 34,
-    "spacing": 0,
-
-    "modules-left": [
-        "custom/launcher",
-        "hyprland/workspaces",
-        "custom/new-workspace",
-        "custom/sep",
-        "wlr/taskbar"
-    ],
-    "modules-center": [
-        "clock",
-        "custom/sep",
-        "custom/media"
-    ],
-    "modules-right": [
-        "custom/minimized",
-        "custom/sep",
-        "custom/soundbar",
-        "custom/headset",
-        "custom/sep",
-        "custom/gpu",
-        "cpu",
-        "memory",
-        "custom/sep",
-        "network",
-        "bluetooth",
-        "custom/sep",
-        "custom/help",
-        "tray",
-        "custom/power"
-    ],
-
-    "custom/launcher": {
-        "output": ["DP-1"],
-        "format": "󰀻",
-        "tooltip": "Apps (Super+D)",
-        "on-click": "rofi -replace -show drun -theme ~/.config/rofi/spotlight-dark.rasi",
-        "on-click-right": "pkill rofi"
+        "modules-left": ["custom/launcher", "hyprland/window"],
+        "modules-center": ["hyprland/workspaces", "custom/new-workspace"],
+        "modules-right": [
+            "custom/media",
+            "custom/minimized",
+            "tray",
+            "group/stats",
+            "custom/headset",
+            "custom/soundbar",
+            "bluetooth",
+            "network",
+            "clock",
+            "group/session"
+        ]
     },
+    {
+        "include": ["~/.config/waybar/modules.jsonc"],
+        "output": "HDMI-A-1",
+        "layer": "top",
+        "position": "top",
+        "height": 28,
+        "spacing": 0,
 
-    "hyprland/workspaces": {
-        "output": ["DP-1"],
-        "all-outputs": true,
-        "format": "{name}",
-        "sort-by": "number",
-        "persistent-workspaces": { "*": 2 }
-    },
-
-    "custom/new-workspace": {
-        "output": ["DP-1"],
-        "format": "+",
-        "tooltip": "Neuer Desktop (Strg+Super+D)",
-        "on-click": "hyprctl dispatch workspace empty"
-    },
-
-    "custom/sep": {
-        "format": "│",
-        "tooltip": false
-    },
-
-    "wlr/taskbar": {
-        "output": ["DP-1"],
-        "all-outputs": true,
-        "active-first": true,
-        "format": "{icon}",
-        "icon-size": 16,
-        "icon-theme": "Adwaita",
-        "tooltip-format": "{title}",
-        "on-click": "activate",
-        "on-click-middle": "close",
-        "on-click-right": "minimize"
-    },
-
-    "custom/minimized": {
-        "output": ["DP-1"],
-        "exec": "~/.config/waybar/scripts/minimized-btn.sh",
-        "return-type": "json",
-        "interval": 1,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "hyprctl dispatch togglespecialworkspace minimized"
-    },
-
-    "custom/help": {
-        "output": ["DP-1"],
-        "format": "󰘥",
-        "tooltip": "Shortcuts (Super+H)",
-        "on-click": "~/.config/hypr/scripts/shortcuts-help.sh"
-    },
-
-    "clock": {
-        "output": ["DP-1"],
-        "format": "{:%H:%M}",
-        "interval": 30,
-        "tooltip-format": "{:%A, %d.%m.%Y}"
-    },
-
-    "custom/media": {
-        "output": ["DP-1"],
-        "interval": 3,
-        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
-        "exec": "playerctl metadata --format '{{artist}} – {{title}}' 2>/dev/null",
-        "format": " {}",
-        "max-length": 32,
-        "on-click": "playerctl play-pause"
-    },
-
-    "custom/soundbar": {
-        "output": ["DP-1"],
-        "exec": "~/.config/waybar/scripts/soundbar-volume.sh",
-        "return-type": "json",
-        "interval": 1,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "pavucontrol",
-        "on-click-right": "~/.config/waybar/scripts/soundbar-volume.sh mute",
-        "on-scroll-up": "~/.config/waybar/scripts/soundbar-volume.sh vol-up",
-        "on-scroll-down": "~/.config/waybar/scripts/soundbar-volume.sh vol-down"
-    },
-
-    "custom/headset": {
-        "output": ["DP-1"],
-        "exec": "~/.config/waybar/scripts/hs80-battery.py",
-        "return-type": "json",
-        "interval": 30,
-        "format": "󰋎{text}",
-        "tooltip": true
-    },
-
-    "network": {
-        "output": ["DP-1"],
-        "format-wifi": "󰤨",
-        "format-ethernet": "󰈀",
-        "format-disconnected": "󰤭",
-        "tooltip-format": "{ifname} · {ipaddr}/{cidr}"
-    },
-
-    "custom/gpu": {
-        "output": ["DP-1"],
-        "exec": "~/.config/waybar/scripts/gpu-temp.sh",
-        "return-type": "json",
-        "interval": 5,
-        "format": "󰾆{}",
-        "tooltip": true
-    },
-
-    "cpu": {
-        "output": ["DP-1"],
-        "interval": 5,
-        "format": "󰻠{usage}%",
-        "tooltip-format": "CPU {usage}%"
-    },
-
-    "memory": {
-        "output": ["DP-1"],
-        "interval": 5,
-        "format": "󰍛{percentage}%",
-        "tooltip-format": "RAM {percentage}%"
-    },
-
-    "bluetooth": {
-        "output": ["DP-1"],
-        "format": "󰂯",
-        "format-disabled": "󰂲",
-        "format-off": "󰂲",
-        "format-on": "󰂯",
-        "format-connected": "󰂯",
-        "tooltip-format-on": "Keine Geräte",
-        "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}",
-        "on-click": "~/.config/waybar/scripts/bt-menu.sh",
-        "on-click-right": "blueman-manager"
-    },
-
-    "tray": {
-        "output": ["DP-1"],
-        "spacing": 6,
-        "icon-size": 14
-    },
-
-    "custom/power": {
-        "output": ["DP-1"],
-        "format": "⏻",
-        "tooltip": "Power",
-        "on-click": "wlogout"
+        "modules-left": ["custom/launcher", "hyprland/window"],
+        "modules-center": ["hyprland/workspaces"],
+        "modules-right": ["clock"]
     }
-}
+]

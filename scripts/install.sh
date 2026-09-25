@@ -8,9 +8,11 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 PACKAGES=(
     # Hyprland
-    hyprland hyprlock hyprpaper hyprpolkitagent
-    # Bar & Launcher
-    waybar rofi wlogout
+    hyprland hyprlock hypridle hyprpaper hyprpolkitagent
+    # Leiste, Dock & Launcher
+    waybar nwg-dock-hyprland rofi wlogout
+    # Theme-Werkzeuge (Qt/Kvantum, GTK)
+    qt6ct kvantum nwg-look inter-font
     # Terminal & Dateien
     kitty dolphin
     # Desktop
@@ -30,7 +32,13 @@ PACKAGES=(
     # Corsair (in hyprland.conf Autostart)
     ckb-next
     # Waybar-Icons
-    ttf-jetbrains-mono-nerd noto-fonts-emoji papirus-icon-theme
+    ttf-jetbrains-mono-nerd noto-fonts-emoji
+)
+
+# macOS-Theme aus dem AUR (braucht paru oder yay)
+AUR_PACKAGES=(
+    whitesur-gtk-theme whitesur-icon-theme whitesur-cursor-theme-git
+    kvantum-theme-whitesur-git
 )
 
 usage() {
@@ -54,6 +62,15 @@ install_packages() {
 
     echo "=== Pakete installieren (${#PACKAGES[@]} Stück) ==="
     sudo pacman -Syu --needed --noconfirm "${PACKAGES[@]}"
+
+    local aur_helper
+    aur_helper="$(command -v paru || command -v yay || true)"
+    if [[ -n "$aur_helper" ]]; then
+        echo "=== AUR-Pakete (${#AUR_PACKAGES[@]} Stück) ==="
+        "$aur_helper" -S --needed "${AUR_PACKAGES[@]}"
+    else
+        echo "Hinweis: paru/yay fehlt — AUR-Pakete manuell installieren: ${AUR_PACKAGES[*]}"
+    fi
     echo "Pakete installiert."
 }
 
@@ -80,10 +97,14 @@ install_configs() {
     link_config hypr
     link_config waybar
     link_config rofi
+    link_config dunst
+    link_config nwg-dock-hyprland
 
     chmod +x "$REPO/hypr/scripts"/*.sh "$REPO/scripts"/*.sh
     chmod +x "$REPO/waybar/scripts"/*.sh "$REPO/waybar/scripts"/*.py 2>/dev/null || true
     echo "Skripte ausführbar gemacht."
+
+    "$REPO/scripts/apply-theme.sh"
 
     if [[ -x "$REPO/hypr/scripts/install-gaming-performance.sh" ]]; then
         echo ""

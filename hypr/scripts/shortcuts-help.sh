@@ -3,7 +3,7 @@
 NOTE_CLASS="shortcuts-sticky"
 NOTE_FILE="$HOME/.config/hypr/shortcuts-sticky.txt"
 NOTE_W=440
-NOTE_H=620
+NOTE_H=780
 NOTE_Y=40
 NOTE_MARGIN=16
 

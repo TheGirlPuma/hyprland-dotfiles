@@ -1,163 +1,151 @@
+@import "colors.css";
+
 * {
-    font-family: "JetBrainsMono Nerd Font", "Montserrat";
-    font-size: 11.5px;
+    font-family: "Inter", "Cantarell", "Noto Sans", "JetBrainsMono Nerd Font";
+    font-size: 13px;
     font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
 }
 
+/* Halbtransparent, Hyprland legt Blur darunter */
 window#waybar {
-    background: rgba(10, 10, 18, 0.82);
-    border-bottom: 1px solid rgba(203, 166, 247, 0.45);
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    background: alpha(@bg, 0.62);
+    color: @text;
 }
 
-/* ── Gruppentrenner ── */
-#custom-sep {
-    color: rgba(108, 112, 134, 0.45);
-    padding: 0 4px;
+tooltip {
+    background: alpha(@surface, 0.96);
+    border: 1px solid alpha(@outline, 0.6);
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 2px 4px;
+}
+
+/* Alle Module: gleiche Pillen-Form */
+#custom-launcher,
+#window,
+#custom-new-workspace,
+#custom-media,
+#custom-minimized,
+#tray,
+#custom-stats-icon,
+#custom-gpu,
+#cpu,
+#memory,
+#custom-headset,
+#custom-soundbar,
+#bluetooth,
+#network,
+#clock,
+#custom-power,
+#custom-help {
+    padding: 0 9px;
+    margin: 3px 1px;
+    border-radius: 7px;
+    color: @text;
+}
+
+/* Icons aus der Nerd Font */
+#custom-launcher,
+#custom-media,
+#custom-minimized,
+#custom-stats-icon,
+#custom-gpu,
+#cpu,
+#memory,
+#custom-headset,
+#custom-soundbar,
+#bluetooth,
+#network,
+#custom-power,
+#custom-help {
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+#custom-launcher {
+    font-size: 16px;
+    padding: 0 12px 0 10px;
+    margin-left: 4px;
+}
+
+#window {
+    font-weight: 700;
+}
+
+window#waybar.empty #window {
+    padding: 0;
     margin: 0;
+}
+
+/* Desktops als Punkte */
+#workspaces button {
+    padding: 0 4px;
+    margin: 3px 0;
+    color: @muted;
+    background: transparent;
+    font-family: "JetBrainsMono Nerd Font";
     font-size: 10px;
 }
 
-/* ── Basis-Module ── */
-#workspaces,
-#clock,
-#custom-media,
-#pulseaudio,
-#custom-soundbar,
-#network,
-#cpu,
-#memory,
-#custom-gpu,
-#bluetooth,
-#custom-headset,
-#custom-minimized,
-#custom-help,
-#tray,
-#custom-power {
-    padding: 0 7px;
-    margin: 2px 1px;
-    border-radius: 6px;
-    color: #bac2de;
-}
-
-/* ── Launcher ── */
-#custom-launcher {
-    font-size: 15px;
-    padding: 0 9px;
-    margin: 2px 4px 2px 6px;
-    color: #cba6f7;
-    background: rgba(203, 166, 247, 0.12);
-    border-radius: 6px;
-}
-
-#custom-launcher:hover {
-    background: rgba(203, 166, 247, 0.28);
-    color: #f5c2e7;
-}
-
-/* ── Desktops ── */
-#workspaces button {
-    padding: 0 7px;
-    margin: 0 1px;
-    border-radius: 5px;
-    color: #6c7086;
-    min-width: 18px;
-}
-
 #workspaces button.active {
-    background: rgba(203, 166, 247, 0.25);
-    color: #ffffff;
-    font-weight: 600;
+    color: @blue;
 }
 
 #workspaces button:hover {
-    background: rgba(203, 166, 247, 0.1);
-    color: #cdd6f4;
+    color: @text;
+    background: transparent;
+    box-shadow: none;
 }
 
 #custom-new-workspace {
-    font-size: 13px;
+    color: @muted;
     font-weight: 700;
-    color: #cba6f7;
-    padding: 0 7px;
-    margin: 2px 1px;
-    border-radius: 5px;
 }
 
-#custom-new-workspace:hover {
-    background: rgba(203, 166, 247, 0.2);
-}
+#custom-media { color: @subtext; }
+#custom-minimized { color: @muted; }
+#custom-minimized.active { color: @yellow; }
 
-/* ── Taskleiste ── */
-#taskbar {
-    padding: 0 2px;
-    margin: 2px 0;
-}
+#custom-gpu { color: @blue; }
+#custom-gpu.warm { color: @orange; }
+#custom-gpu.hot { color: @red; }
+#cpu, #memory { color: @subtext; }
 
-#taskbar button {
-    padding: 0 5px;
-    margin: 0 1px;
-    border-radius: 5px;
-    color: #bac2de;
-    min-width: 20px;
-}
-
-#taskbar button.active {
-    background: rgba(203, 166, 247, 0.22);
-    color: #ffffff;
-    border-top: 2px solid #cba6f7;
-    padding-top: 0;
-}
-
-#taskbar button:hover {
-    background: rgba(203, 166, 247, 0.12);
-}
-
-#taskbar button.minimized {
-    opacity: 0.55;
-}
-
-/* ── Mitte ── */
-#clock {
-    font-size: 12px;
-    font-weight: 600;
-    color: #cdd6f4;
-    padding: 0 8px;
-}
-
-#custom-media {
-    color: #7f849c;
-}
-
-/* ── Rechts: Farbakzente ── */
-#pulseaudio,
-#custom-soundbar { color: #89b4fa; }
-#custom-headset { color: #f9e2af; }
-#custom-headset.charging { color: #a6e3a1; }
+#custom-headset { color: @yellow; }
+#custom-headset.charging { color: @green; }
 #custom-headset.disconnected { opacity: 0; padding: 0; margin: 0; min-width: 0; }
-#custom-gpu { color: #89b4fa; }
-#custom-gpu.warm { color: #fab387; }
-#custom-gpu.hot { color: #f38ba8; }
-#bluetooth { color: #94e2d5; }
-#custom-minimized { color: #6c7086; }
-#custom-minimized.active { color: #f9e2af; }
-#custom-help { color: #6c7086; opacity: 0.8; }
-#custom-power { font-size: 13px; padding: 0 9px; margin-right: 4px; }
+#custom-soundbar { color: @text; }
 
-/* ── Hover ── */
-#pulseaudio:hover,
-#custom-soundbar:hover,
-#network:hover,
-#cpu:hover,
-#memory:hover,
-#custom-gpu:hover,
-#bluetooth:hover,
-#custom-headset:hover,
+#clock {
+    font-weight: 600;
+    padding: 0 12px;
+}
+
+#custom-power {
+    margin-right: 6px;
+}
+
+#custom-help {
+    color: @muted;
+}
+
+/* Hover: dezente Fläche wie bei macOS */
+#custom-launcher:hover,
+#custom-new-workspace:hover,
 #custom-media:hover,
 #custom-minimized:hover,
-#custom-help:hover,
+#custom-stats-icon:hover,
+#custom-headset:hover,
+#custom-soundbar:hover,
+#bluetooth:hover,
+#network:hover,
+#clock:hover,
 #custom-power:hover,
-#tray:hover {
-    background: rgba(203, 166, 247, 0.14);
-    color: #cdd6f4;
+#custom-help:hover {
+    background: alpha(@text, 0.12);
 }

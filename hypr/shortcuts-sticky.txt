@@ -1,36 +1,52 @@
-── Apps & Fenster ──
-Super+D · Apps öffnen
+── Apps ──
+Super+D / Super+Space · Apps öffnen
 Super+Return · Terminal
 Super+E · Dateimanager
-Super+Q · Fenster schließen
-Super+V · Schweben lassen
 Super+H · Diese Hilfe (nochmal = schließen)
+Super+L · Bildschirm sperren
+Super+B · Leiste ein/aus
 Super+M · Hyprland beenden
 
-── Minimieren & Taskleiste ──
-Super+↓ · Fenster minimieren
+── Fenster ──
+Super+Q · Fenster schließen
+Super+V · Schweben lassen (zentriert)
+Super+P · Anpinnen (auf allen Desktops)
+Super+↑ / Super+F · Maximieren (Leiste bleibt)
+Super+Shift+F · Echtes Vollbild (Leisten weg)
+Super+↓ · Minimieren
 Super+, · Minimierte anzeigen/ausblenden
-Super+Shift+, · Fenster minimieren (alt.)
+Alt+Tab · Fenster durchschalten
+Rand ziehen · Größe ändern
+
+── Spalten (Scrolling) ──
+Super+←/→ · Fenster links/rechts fokussieren
+Super+Shift+←/→ · Spalte verschieben
+Super+R · Breite durchschalten (⅓ ½ ⅔ 1)
+Super+−/+ · Spalte schmaler/breiter
+Super+C · Fenster ins Bild holen
+Super+Alt+Pfeile · Größe (schwebend)
+Super+Mausrad · Durch Spalten scrollen
 
 ── Desktops ──
 Super+1-9 · Desktop aufrufen
 Super+Shift+1-9 · Fenster verschieben
-Super+←/→ · Desktop wechseln
+Super+Tab · Letzter Desktop
+Strg+Super+←/→ · Desktop wechseln
+Strg+Super+Mausrad · Desktop wechseln
 Strg+Super+D · Neuer Desktop
 Strg+Super+F4 · Desktop schließen
-Strg+Super+←/→ · Desktop (Monitor)
 Super+Shift+M · Desktop → anderer Monitor
-Super+Shift+Alt+← · Desktop → links (HDMI)
-Super+Shift+Alt+→ · Desktop → rechts (DP)
+Super+Shift+Alt+←/→ · Desktop → HDMI / DP
 
 ── Audio & Zwischenablage ──
 Super+Shift+A · Audio-Ausgang wählen
 Super+Shift+V · Zwischenablage-Historie
+Media-Tasten · Lautstärke, Play/Pause
 
 ── Screenshots ──
 Super+S · Screenshot (Bereich)
 Druck · Screenshot (Auswahl)
 
 ── Maus ──
-Super+Maus · Fenster bewegen
+Super+Linksklick · Fenster bewegen
 Super+Rechtsklick · Fenster skalieren
