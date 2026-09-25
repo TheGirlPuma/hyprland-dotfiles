@@ -111,6 +111,8 @@ install_configs() {
     ln -sfn "$REPO/quickshell/dock" "$HOME/.config/quickshell/dock"
     echo "  ~/.config/quickshell/dock -> $REPO/quickshell/dock"
     link_config kitty
+    mkdir -p "$HOME/.local/share/applications"
+    ln -sfn "$REPO/applications/claude-code.desktop" "$HOME/.local/share/applications/claude-code.desktop"
 
     chmod +x "$REPO/hypr/scripts"/*.sh "$REPO/scripts"/*.sh
     chmod +x "$REPO/waybar/scripts"/*.sh "$REPO/waybar/scripts"/*.py 2>/dev/null || true

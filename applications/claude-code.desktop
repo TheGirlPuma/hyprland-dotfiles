@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Claude Code
+Comment=Claude Code im Terminal
+Exec=kitty --class claude-code --title "Claude Code" -e claude
+Icon=claude
+Terminal=false
+Categories=Development;
+StartupWMClass=claude-code

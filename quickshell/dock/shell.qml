@@ -21,7 +21,7 @@ ShellRoot {
 
     // Eigene Icons pro App (Desktop-ID in Kleinbuchstaben → Icon-Name)
     readonly property var iconOverrides: ({
-            "org.kde.dolphin": "folder-blue"
+            "org.kde.dolphin": "folder-violet"
         })
 
     // Tokyo Night
