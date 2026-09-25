@@ -10,7 +10,7 @@ PACKAGES=(
     # Hyprland
     hyprland hyprlock hyprpaper hyprpolkitagent
     # Leiste, Dock & Launcher
-    waybar nwg-dock-hyprland rofi wlogout
+    waybar quickshell rofi wlogout
     # Theme-Werkzeuge (Qt/Kvantum, GTK)
     qt6ct kvantum nwg-look inter-font
     # Terminal & Dateien
@@ -107,7 +107,9 @@ install_configs() {
     link_config waybar
     link_config rofi
     link_config dunst
-    link_config nwg-dock-hyprland
+    mkdir -p "$HOME/.config/quickshell"
+    ln -sfn "$REPO/quickshell/dock" "$HOME/.config/quickshell/dock"
+    echo "  ~/.config/quickshell/dock -> $REPO/quickshell/dock"
     link_config kitty
 
     chmod +x "$REPO/hypr/scripts"/*.sh "$REPO/scripts"/*.sh
