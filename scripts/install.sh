@@ -37,6 +37,7 @@ PACKAGES=(
 AUR_PACKAGES=(
     whitesur-gtk-theme whitesur-icon-theme whitesur-cursor-theme-git
     kvantum-theme-whitesur-git
+    linux-wallpaperengine-git
 )
 
 usage() {
