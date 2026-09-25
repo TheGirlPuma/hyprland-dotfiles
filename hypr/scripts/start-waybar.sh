@@ -11,4 +11,6 @@ for _ in {1..30}; do
     sleep 0.05
 done
 
+# Lock vor dem Start freigeben, sonst hält Waybar ihn und spätere Reloads starten nichts
+exec 9>&-
 exec waybar
