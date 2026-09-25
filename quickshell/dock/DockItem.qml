@@ -30,7 +30,7 @@ Item {
     Image {
         id: icon
         anchors.fill: parent
-        source: Quickshell.iconPath(item.iconName || (item.app.entry ? item.app.entry.icon : item.app.id), "application-x-executable")
+        source: item.iconName.includes("/") ? Qt.resolvedUrl(item.iconName) : Quickshell.iconPath(item.iconName || (item.app.entry ? item.app.entry.icon : item.app.id), "application-x-executable")
         sourceSize.width: item.baseSize * 2
         sourceSize.height: item.baseSize * 2
         smooth: true

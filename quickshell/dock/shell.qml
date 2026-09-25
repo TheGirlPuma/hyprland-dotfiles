@@ -19,10 +19,9 @@ ShellRoot {
     readonly property real magnification: 0.65   // Icon unter der Maus wird 65 % größer
     readonly property real magnifySigma: 70       // Breite der Vergrößerungswelle in px
 
-    // Eigene Icons pro App (Desktop-ID in Kleinbuchstaben → Icon-Name)
+    // Eigene Icons pro App (Desktop-ID in Kleinbuchstaben → Icon-Name oder Datei in icons/)
     readonly property var iconOverrides: ({
-            "org.kde.dolphin": "folder-violet",
-            "com.anthropic.claude": "claude"
+            "org.kde.dolphin": "icons/folder.png"
         })
 
     // Tokyo Night
