@@ -29,12 +29,13 @@ for c in json.load(sys.stdin):
         break
 ' "$addr")
 
-hyprctl dispatch focuswindow "address:$addr"
+win="address:$addr"
+hyprctl dispatch "hl.dsp.focus({ window = \"$win\" })"
 if [[ "$floating" != "true" ]]; then
-    hyprctl dispatch setfloating
+    hyprctl dispatch 'hl.dsp.window.float({ action = "enable" })'
 fi
-hyprctl dispatch fullscreenstate global 0,"address:$addr"
-hyprctl dispatch fullscreen 0,"address:$addr"
-hyprctl dispatch movewindow mon:DP-1
-hyprctl dispatch resizewindowpixel exact "$MON_W" "$MON_H","address:$addr"
-hyprctl dispatch movewindowpixel exact "$MON_X" "$MON_Y","address:$addr"
+hyprctl dispatch "hl.dsp.window.fullscreen_state({ window = \"$win\", internal = 0, client = 0 })"
+hyprctl dispatch "hl.dsp.window.fullscreen({ window = \"$win\", action = \"unset\" })"
+hyprctl dispatch "hl.dsp.window.move({ window = \"$win\", monitor = \"DP-1\" })"
+hyprctl dispatch "hl.dsp.window.resize({ window = \"$win\", x = $MON_W, y = $MON_H })"
+hyprctl dispatch "hl.dsp.window.move({ window = \"$win\", x = $MON_X, y = $MON_Y })"

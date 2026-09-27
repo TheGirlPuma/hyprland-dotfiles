@@ -25,13 +25,13 @@
     "custom/new-workspace#msi": {
         "format": "+",
         "tooltip": "Neuer Desktop (Strg+Super+D)",
-        "on-click": "hyprctl --batch 'dispatch focusmonitor DP-1; dispatch workspace empty'"
+        "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ monitor = \"DP-1\" })) hl.dispatch(hl.dsp.focus({ workspace = \"empty\" }))'"
     },
 
     "custom/new-workspace#dell": {
         "format": "+",
         "tooltip": "Neuer Desktop (Strg+Super+D)",
-        "on-click": "hyprctl --batch 'dispatch focusmonitor HDMI-A-1; dispatch workspace empty'"
+        "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ monitor = \"HDMI-A-1\" })) hl.dispatch(hl.dsp.focus({ workspace = \"empty\" }))'"
     },
 
     "custom/media": {
@@ -49,7 +49,7 @@
         "interval": 1,
         "format": "{}",
         "tooltip": true,
-        "on-click": "hyprctl dispatch togglespecialworkspace minimized"
+        "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"minimized\")'"
     },
 
     "tray": {

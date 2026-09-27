@@ -43,8 +43,8 @@ kitty --class "$NOTE_CLASS" \
     sleep 0.35
     addr=$(hyprctl clients -j | jq -r --arg c "$NOTE_CLASS" '.[] | select(.class == $c) | .address' | head -1)
     if [[ -n "$addr" && "$addr" != "null" ]]; then
-        hyprctl dispatch focusmonitor "$mon_name"
-        hyprctl dispatch focuswindow "address:$addr"
-        hyprctl dispatch moveactive exact "$NOTE_X" "$NOTE_Y"
+        hyprctl dispatch "hl.dsp.focus({ monitor = \"$mon_name\" })"
+        hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })"
+        hyprctl dispatch "hl.dsp.window.move({ x = $NOTE_X, y = $NOTE_Y })"
     fi
 ) &

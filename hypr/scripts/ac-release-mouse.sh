@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-hyprctl dispatch focuswindow "title:Assassin's Creed Black Flag Resynced" 2>/dev/null || true
-hyprctl dispatch fullscreen 0 2>/dev/null || true
-hyprctl dispatch movecursor -960 900
-hyprctl dispatch focusmonitor HDMI-A-1
+hyprctl dispatch "hl.dsp.focus({ window = \"title:Assassin's Creed Black Flag Resynced\" })" 2>/dev/null || true
+hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "fullscreen" })' 2>/dev/null || true
+hyprctl dispatch 'hl.dsp.cursor.move({ x = -960, y = 900 })'
+hyprctl dispatch 'hl.dsp.focus({ monitor = "HDMI-A-1" })'

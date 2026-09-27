@@ -123,7 +123,7 @@ Item {
     // Neue Fenster öffnen auf dem Monitor, dessen Dock geklickt wurde
     function launch() {
         if (screenName)
-            Hyprland.dispatch("focusmonitor " + screenName);
+            Hyprland.dispatch('hl.dsp.focus({ monitor = "' + screenName + '" })');
         if (app.entry)
             app.entry.execute();
         else
@@ -155,8 +155,8 @@ Item {
         if (minimized || otherMonitor) {
             const mon = Hyprland.monitors.values.find(m => m.name === screenName) ?? Hyprland.focusedMonitor;
             if (mon && mon.activeWorkspace)
-                Hyprland.dispatch("movetoworkspacesilent " + mon.activeWorkspace.id + "," + addr);
+                Hyprland.dispatch('hl.dsp.window.move({ window = "' + addr + '", workspace = "' + mon.activeWorkspace.id + '", follow = false })');
         }
-        Hyprland.dispatch("focuswindow " + addr);
+        Hyprland.dispatch('hl.dsp.focus({ window = "' + addr + '" })');
     }
 }

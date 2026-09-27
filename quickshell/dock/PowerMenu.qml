@@ -73,6 +73,6 @@ Popover {
         danger: menu.confirming === "logout"
         textColor: menu.textColor
         accent: menu.accent
-        onClicked: menu.run("logout", ["hyprctl", "dispatch", "exit"], true)
+        onClicked: menu.run("logout", ["hyprctl", "dispatch", "hl.dsp.exit()"], true)
     }
 }
