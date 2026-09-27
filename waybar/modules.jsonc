@@ -25,13 +25,13 @@
     "custom/new-workspace#msi": {
         "format": "+",
         "tooltip": "Neuer Desktop (Strg+Super+D)",
-        "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ monitor = \"DP-1\" })) hl.dispatch(hl.dsp.focus({ workspace = \"empty\" }))'"
+        "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ monitor = \"DP-1\" })) hl.dispatch(hl.dsp.focus({ workspace = \"emptym\" }))'"
     },
 
     "custom/new-workspace#dell": {
         "format": "+",
         "tooltip": "Neuer Desktop (Strg+Super+D)",
-        "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ monitor = \"HDMI-A-1\" })) hl.dispatch(hl.dsp.focus({ workspace = \"empty\" }))'"
+        "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ monitor = \"HDMI-A-1\" })) hl.dispatch(hl.dsp.focus({ workspace = \"emptym\" }))'"
     },
 
     "custom/media": {

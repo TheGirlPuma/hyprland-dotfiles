@@ -76,7 +76,7 @@ end
 hl.bind(mod("Tab"),          hl.dsp.focus({ workspace = "previous" }))
 hl.bind(mod("CTRL + Right"), hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(mod("CTRL + Left"),  hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(mod("CTRL + D"),     hl.dsp.focus({ workspace = "empty" }))
+hl.bind(mod("CTRL + D"),     hl.dsp.focus({ workspace = "emptym" }))
 hl.bind(mod("CTRL + F4"),    hl.dsp.exec_cmd(scripts .. "close-workspace.sh"))
 
 -- Desktop auf anderen Monitor
