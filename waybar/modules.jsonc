@@ -127,8 +127,8 @@
         "tooltip-format": "{ifname} · {ipaddr}/{cidr}",
         "tooltip-format-wifi": "{essid} ({signalStrength}%) · {ipaddr}",
         "tooltip-format-disconnected": "Nicht verbunden",
-        // Links: Netzwerkeinstellungen (GUI, sonst nmtui), Rechts: nmtui im Terminal
-        "on-click": "sh -c 'command -v nm-connection-editor >/dev/null && exec nm-connection-editor || exec kitty --class nmtui -e nmtui'",
+        // Links: WLAN-Menü im Dock, Rechts: nmtui im Terminal
+        "on-click": "qs -c dock ipc call network toggle",
         "on-click-right": "kitty --class nmtui -e nmtui"
     },
 

@@ -115,6 +115,12 @@ ShellRoot {
         accent: root.accent
     }
 
+    NetworkMenu {
+        screenName: root.mainScreen
+        textColor: root.textColor
+        accent: root.accent
+    }
+
     Variants {
         model: Quickshell.screens.filter(s => root.dockScreens.includes(s.name))
 
