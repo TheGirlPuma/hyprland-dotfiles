@@ -124,7 +124,12 @@
         "format-wifi": "󰤨",
         "format-ethernet": "󰈀",
         "format-disconnected": "󰤭",
-        "tooltip-format": "{ifname} · {ipaddr}/{cidr}"
+        "tooltip-format": "{ifname} · {ipaddr}/{cidr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) · {ipaddr}",
+        "tooltip-format-disconnected": "Nicht verbunden",
+        // Links: Netzwerkeinstellungen (GUI, sonst nmtui), Rechts: nmtui im Terminal
+        "on-click": "sh -c 'command -v nm-connection-editor >/dev/null && exec nm-connection-editor || exec kitty --class nmtui -e nmtui'",
+        "on-click-right": "kitty --class nmtui -e nmtui"
     },
 
     // macOS-Format: Do. 25. Sep. 14:30

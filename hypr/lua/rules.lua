@@ -1,7 +1,7 @@
 -- --- Dialoge & kleine Tools schweben zentriert ---
 hl.window_rule({
     name   = "float-tools",
-    match  = { class = "^(org.pulseaudio.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|org.kde.polkit-kde-authentication-agent-1|hyprpolkitagent|xdg-desktop-portal-gtk|org.kde.ark|kvantummanager|qt6ct|nwg-look)$" },
+    match  = { class = "^(org.pulseaudio.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|nmtui|org.kde.polkit-kde-authentication-agent-1|hyprpolkitagent|xdg-desktop-portal-gtk|org.kde.ark|kvantummanager|qt6ct|nwg-look)$" },
     float  = true,
     center = true,
     size   = { "monitor_w*0.45", "monitor_h*0.55" },
