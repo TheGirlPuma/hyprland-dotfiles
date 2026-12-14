@@ -9,16 +9,30 @@
     border-radius: 0;
 }
 
-/* Halbtransparent, Hyprland legt Blur darunter */
+/* Leiste selbst unsichtbar — Module schweben als drei Glas-Inseln (Liquid Glass) */
 window#waybar {
-    background: alpha(@bg, 0.62);
+    background: transparent;
     color: @text;
 }
 
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(30, 30, 34, 0.45);
+    border: 1px solid alpha(white, 0.15);
+    border-radius: 14px;
+    padding: 0 4px;
+    box-shadow: inset 0 1px alpha(white, 0.08);
+}
+
+window#waybar label {
+    text-shadow: 0 1px 2px alpha(black, 0.45);
+}
+
 tooltip {
-    background: alpha(@surface, 0.96);
-    border: 1px solid alpha(@outline, 0.6);
-    border-radius: 10px;
+    background: alpha(@surface, 0.92);
+    border: 1px solid alpha(white, 0.15);
+    border-radius: 12px;
 }
 
 tooltip label {
@@ -46,7 +60,7 @@ tooltip label {
 #custom-help {
     padding: 0 9px;
     margin: 3px 1px;
-    border-radius: 7px;
+    border-radius: 10px;
     color: @text;
 }
 
@@ -93,7 +107,7 @@ window#waybar.empty #window {
 }
 
 #workspaces button.active {
-    color: @blue;
+    color: @accent_light;
 }
 
 #workspaces button:hover {
@@ -147,5 +161,5 @@ window#waybar.empty #window {
 #clock:hover,
 #custom-power:hover,
 #custom-help:hover {
-    background: alpha(@text, 0.12);
+    background: alpha(@accent, 0.22);
 }

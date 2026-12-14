@@ -1,14 +1,17 @@
-/* Tokyo Night — gleiche Werte wie hypr/conf.d/colors.conf */
-@define-color bg        #1a1b26;
-@define-color surface   #24283b;
-@define-color outline   #414868;
-@define-color text      #c0caf5;
-@define-color subtext   #9aa5ce;
-@define-color muted     #565f89;
-@define-color blue      #7aa2f7;
-@define-color purple    #bb9af7;
-@define-color cyan      #7dcfff;
-@define-color green     #9ece6a;
-@define-color yellow    #e0af68;
-@define-color orange    #ff9e64;
-@define-color red       #f7768e;
+/* Tahoe Purple — gleiche Werte wie hypr/lua/colors.lua */
+@define-color bg           #1C1C1E;
+@define-color surface      #2C2C2E;
+@define-color outline      #3A3A3C;
+@define-color text         #F5F5F7;
+@define-color subtext      #98989D;
+@define-color muted        #6E6E73;
+@define-color accent       #BF5AF2;
+@define-color accent_light #DA8FFF;
+@define-color green        #30D158;
+@define-color yellow       #FFD60A;
+@define-color orange       #FF9F0A;
+@define-color red          #FF453A;
+/* alte Namen, damit bestehende Regeln greifen */
+@define-color blue         @accent;
+@define-color purple       @accent;
+@define-color cyan         @accent_light;

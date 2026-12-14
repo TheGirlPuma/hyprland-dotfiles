@@ -6,7 +6,10 @@
         "output": "DP-1",
         "layer": "top",
         "position": "top",
-        "height": 28,
+        "height": 30,
+        "margin-top": 6,
+        "margin-left": 8,
+        "margin-right": 8,
         "spacing": 0,
 
         "modules-left": ["custom/launcher", "hyprland/window"],
@@ -29,7 +32,10 @@
         "output": "HDMI-A-1",
         "layer": "top",
         "position": "top",
-        "height": 28,
+        "height": 30,
+        "margin-top": 6,
+        "margin-left": 8,
+        "margin-right": 8,
         "spacing": 0,
 
         "modules-left": ["custom/launcher", "hyprland/window"],
