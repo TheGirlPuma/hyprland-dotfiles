@@ -19,4 +19,11 @@ CursorTheme=WhiteSur-cursors
 Font=Inter
 CONF
 
+# Monitore im Login genauso anordnen wie in Hyprland (sonst sind sie vertauscht)
+sudo install -Dm755 "$REPO/sddm/Xsetup-monitors" /etc/sddm/Xsetup-monitors
+sudo tee /etc/sddm.conf.d/20-monitors.conf >/dev/null <<CONF
+[X11]
+DisplayCommand=/etc/sddm/Xsetup-monitors
+CONF
+
 echo "SDDM-Theme '$THEME' aktiv — sichtbar beim nächsten Abmelden/Neustart."

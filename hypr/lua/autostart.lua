@@ -2,7 +2,6 @@ local scripts = "~/.config/hypr/scripts/"
 
 hl.on("hyprland.start", function()
     -- Desktop
-    hl.exec_cmd("dunst")
     hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
     hl.exec_cmd(scripts .. "wallpaper.sh")
     hl.exec_cmd("qs -c dock")

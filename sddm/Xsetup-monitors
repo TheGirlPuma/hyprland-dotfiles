@@ -1,0 +1,8 @@
+#!/bin/sh
+# Wird von SDDM (X11) vor dem Login-Bildschirm als root ausgeführt.
+# Gleiche Anordnung wie hypr/lua/monitors.lua: Dell links (360 px tiefer),
+# MSI rechts als Hauptmonitor. X11 heißt die Ausgänge anders als Hyprland:
+# DP-1 -> DisplayPort-0, HDMI-A-1 -> HDMI-A-0.
+xrandr \
+  --output HDMI-A-0     --mode 1920x1080 --rate 60  --pos 0x360 \
+  --output DisplayPort-0 --mode 2560x1440 --rate 144 --pos 1920x0 --primary
