@@ -5,7 +5,7 @@ LibreOffice muss dabei geschlossen sein, sonst überschreibt es die Datei beim B
 import pathlib, re
 
 XCU = pathlib.Path.home() / ".config/libreoffice/4/user/registrymodifications.xcu"
-BG = 0x1A1B26  # Tokyo Night bg
+BG = 0x1C1C1E  # Tahoe Purple bg
 SCHEME = "/org.openoffice.Office.UI/ColorScheme/ColorSchemes/org.openoffice.Office.UI:ColorScheme['COLOR_SCHEME_LIBREOFFICE_DARK']/AppBackground"
 
 items = {

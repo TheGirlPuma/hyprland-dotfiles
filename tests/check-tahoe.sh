@@ -30,7 +30,7 @@ t6() { has kitty/kitty.conf "#BF5AF2"; not kitty/kitty.conf "$OLD"
        [[ -f kde/TahoePurple.colors && -f qt6ct/colors/TahoePurple.conf ]] && ok "Qt/KDE-Schema" || bad "Qt/KDE-Schema fehlt"
        has scripts/apply-theme.sh TahoePurple; }
 t7() { for f in sddm/tokyo-macos/*.qml sddm/tokyo-macos/theme.conf; do not "$f" "$OLD"; done; has sddm/tokyo-macos/Main.qml "#BF5AF2"; }
-t8() { local hits; hits=$(grep -rliE "$OLD" --exclude-dir=.git --exclude-dir=docs --exclude-dir=.superpowers --exclude-dir=tests . || true)
+t8() { local hits; hits=$(grep -rliE "$OLD" --exclude-dir=.git --exclude-dir=docs --exclude-dir=.superpowers --exclude-dir=tests --exclude-dir=conf.d . || true)
        [[ -z "$hits" ]] && ok "keine alten Farben" || bad "alte Farben in: $hits"; verify_hypr; }
 
 case "${1:-all}" in

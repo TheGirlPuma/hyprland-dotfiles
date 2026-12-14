@@ -157,7 +157,7 @@
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
-            "format": { "today": "<span color='#7aa2f7'><b>{}</b></span>" }
+            "format": { "today": "<span color='#BF5AF2'><b>{}</b></span>" }
         }
     },
 
