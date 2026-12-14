@@ -18,7 +18,7 @@ window#waybar {
 .modules-left,
 .modules-center,
 .modules-right {
-    background: rgba(30, 30, 34, 0.45);
+    background: rgba(30, 30, 34, 0.58);
     border: 1px solid alpha(white, 0.15);
     border-radius: 14px;
     padding: 0 4px;
@@ -101,7 +101,7 @@ window#waybar.empty #window {
 #workspaces button {
     padding: 0 4px;
     margin: 3px 0;
-    color: @muted;
+    color: @subtext;
     background: transparent;
     font-family: "JetBrainsMono Nerd Font";
     font-size: 10px;

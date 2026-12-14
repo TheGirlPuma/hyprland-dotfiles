@@ -33,7 +33,7 @@
         { "label": "󰤨", "command": "qs -c dock ipc call network toggle" },
         { "label": "󰂯", "command": "blueman-manager" },
         { "label": "󰹑", "command": "sh -c 'grim -g \"$(slurp -d)\" - | wl-copy'" },
-        { "label": "󰒓", "command": "systemsettings" }
+        { "label": "󰒓", "command": "nwg-look" }
       ]
     }
   }

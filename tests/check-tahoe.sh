@@ -33,7 +33,14 @@ t7() { for f in sddm/tokyo-macos/*.qml sddm/tokyo-macos/theme.conf; do not "$f" 
 t8() { local hits; hits=$(grep -rliE "$OLD" --exclude-dir=.git --exclude-dir=docs --exclude-dir=.superpowers --exclude-dir=tests --exclude-dir=conf.d . || true)
        [[ -z "$hits" ]] && ok "keine alten Farben" || bad "alte Farben in: $hits"; verify_hypr; }
 
+# Nachprüfung aus dem Review
+tf() { grep -q '"systemsettings"' swaync/config.json && bad "Kachel ruft fehlendes systemsettings" || ok "keine fehlenden Programme in Kacheln"
+       for c in $(grep -oP '"command": "\K[a-z0-9-]+' swaync/config.json | sort -u); do [[ $c == sh ]] || command -v "$c" >/dev/null && ok "$c vorhanden" || bad "$c fehlt"; done
+       grep -q 'rgba(30, 30, 34, 0.45)' waybar/style.css && bad "Leisten-Glas zu durchsichtig (0.45)" || ok "Leisten-Glas deckender"
+       awk '/#workspaces button \{/,/\}/' waybar/style.css | grep -q '@muted' && bad "inaktive Workspaces @muted" || ok "inaktive Workspaces lesbar"; }
+
 case "${1:-all}" in
+  fix) echo "Review-Fixes"; tf ;;
   all) for i in 1 2 3 4 5 6 7 8; do echo "Task $i"; t$i; done ;;
   *)   echo "Task $1"; t"$1" ;;
 esac
