@@ -10,8 +10,8 @@ Item {
     property string screenName: ""
     property int baseSize: 48
     property real scaleFactor: 1
-    property color accent: "#7aa2f7"
-    property color textColor: "#c0caf5"
+    property color accent: "#BF5AF2"
+    property color textColor: "#F5F5F7"
 
     signal pinToggled
 
@@ -68,9 +68,9 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.bottom
         anchors.topMargin: 2
-        width: 4
-        height: 4
-        radius: 2
+        width: 5
+        height: 5
+        radius: 2.5
         visible: item.running
         color: item.focused ? item.accent : Qt.rgba(item.textColor.r, item.textColor.g, item.textColor.b, 0.7)
     }
@@ -83,9 +83,9 @@ Item {
         width: nameText.implicitWidth + 20
         height: nameText.implicitHeight + 10
         radius: 8
-        color: Qt.rgba(26 / 255, 27 / 255, 38 / 255, 0.9)
+        color: Qt.rgba(30 / 255, 30 / 255, 34 / 255, 0.9)
         border.width: 1
-        border.color: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.14)
+        border.color: Qt.rgba(1, 1, 1, 0.15)
         opacity: mouse.containsMouse ? 1 : 0
         visible: opacity > 0
         Behavior on opacity {

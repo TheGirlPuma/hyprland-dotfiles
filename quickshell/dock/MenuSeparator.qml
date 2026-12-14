@@ -8,6 +8,6 @@ Item {
         anchors.centerIn: parent
         width: parent.width - 16
         height: 1
-        color: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.12)
+        color: Qt.rgba(1, 1, 1, 0.12)
     }
 }

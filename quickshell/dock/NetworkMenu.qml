@@ -12,8 +12,8 @@ Popover {
     namespace: "qs-network"
     cardWidth: 320
 
-    property color textColor: "#c0caf5"
-    property color accent: "#7aa2f7"
+    property color textColor: "#F5F5F7"
+    property color accent: "#BF5AF2"
 
     readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property var wired: Networking.devices.values.find(d => d.type === DeviceType.Wired) ?? null
@@ -100,7 +100,7 @@ Popover {
             width: 34
             height: 20
             radius: 10
-            color: Networking.wifiEnabled ? menu.accent : Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.2)
+            color: Networking.wifiEnabled ? menu.accent : Qt.rgba(1, 1, 1, 0.2)
             Behavior on color { ColorAnimation { duration: 150 } }
 
             Rectangle {
@@ -155,7 +155,7 @@ Popover {
 
         MenuHeader {
             text: "Andere Netzwerke"
-            textColor: "#9aa5ce"
+            textColor: "#98989D"
         }
 
         Repeater {
@@ -189,9 +189,9 @@ Popover {
                         anchors.topMargin: 3
                         anchors.bottomMargin: 5
                         radius: 6
-                        color: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.08)
+                        color: Qt.rgba(1, 1, 1, 0.08)
                         border.width: 1
-                        border.color: psk.activeFocus ? menu.accent : Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.2)
+                        border.color: psk.activeFocus ? menu.accent : Qt.rgba(1, 1, 1, 0.2)
 
                         TextInput {
                             id: psk
@@ -210,7 +210,7 @@ Popover {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: psk.text === ""
                                 text: "Passwort – Enter zum Verbinden"
-                                color: "#565f89"
+                                color: "#6E6E73"
                                 font: psk.font
                             }
 
@@ -260,7 +260,7 @@ Popover {
 
         signal clicked
 
-        readonly property color fg: mouse.containsMouse ? "#1a1b26" : menu.textColor
+        readonly property color fg: mouse.containsMouse ? "#FFFFFF" : menu.textColor
 
         width: parent ? parent.width : 200
         height: 30
@@ -274,12 +274,12 @@ Popover {
             width: 22
             height: 22
             radius: 11
-            color: row.active ? menu.accent : Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.14)
+            color: row.active ? menu.accent : Qt.rgba(1, 1, 1, 0.15)
 
             Text {
                 anchors.centerIn: parent
                 text: row.icon
-                color: row.active ? "#1a1b26" : row.fg
+                color: row.active ? "#FFFFFF" : row.fg
                 font.family: "JetBrainsMono Nerd Font"
                 font.pixelSize: 13
             }
@@ -308,7 +308,7 @@ Popover {
                 : row.failed ? "fehlgeschlagen"
                 : (mouse.containsMouse && row.hint !== "") ? row.hint
                 : row.secured ? "󰌾" : ""
-            color: row.failed && !mouse.containsMouse ? "#f7768e" : row.fg
+            color: row.failed && !mouse.containsMouse ? "#FF453A" : row.fg
             font.family: row.secured && !row.busy && !row.failed && !(mouse.containsMouse && row.hint !== "") ? "JetBrainsMono Nerd Font" : "Inter"
             font.pixelSize: 12
             opacity: 0.8

@@ -13,7 +13,7 @@ ShellRoot {
     // ── Einstellungen ──
     readonly property var dockScreens: ["DP-1", "HDMI-A-1"]
     readonly property string mainScreen: "DP-1"   // Power- und Ton-Menü
-    readonly property int iconSize: 48
+    readonly property int iconSize: 52
     readonly property int spacing: 6
     readonly property int pad: 8
     readonly property int separatorWidth: 13
@@ -25,11 +25,11 @@ ShellRoot {
             "org.kde.dolphin": "icons/folder.png"
         })
 
-    // Tokyo Night
-    readonly property color bgColor: Qt.rgba(26 / 255, 27 / 255, 38 / 255, 0.5)
-    readonly property color borderColor: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.14)
-    readonly property color textColor: "#c0caf5"
-    readonly property color accent: "#7aa2f7"
+    // Tahoe Purple (gleiche Werte wie hypr/lua/colors.lua)
+    readonly property color bgColor: Qt.rgba(30 / 255, 30 / 255, 34 / 255, 0.45)
+    readonly property color borderColor: Qt.rgba(1, 1, 1, 0.15)
+    readonly property color textColor: "#F5F5F7"
+    readonly property color accent: "#BF5AF2"
 
     // ── Angeheftete Apps ──
     property var pinned: []
@@ -223,7 +223,7 @@ ShellRoot {
 
                     Rectangle {
                         anchors.fill: parent
-                        radius: 20
+                        radius: 24
                         color: root.bgColor
                         border.width: 1
                         border.color: root.borderColor

@@ -8,14 +8,14 @@ Rectangle {
     property string label: ""
     property bool checked: false
     property bool danger: false
-    property color textColor: "#c0caf5"
-    property color accent: "#7aa2f7"
-    property color dangerColor: "#f7768e"
+    property color textColor: "#F5F5F7"
+    property color accent: "#BF5AF2"
+    property color dangerColor: "#FF453A"
 
     signal clicked
 
     readonly property bool highlighted: danger || mouse.containsMouse
-    readonly property color fg: highlighted ? "#1a1b26" : textColor
+    readonly property color fg: highlighted ? "#FFFFFF" : textColor
 
     width: parent ? parent.width : 200
     height: 30

@@ -2,7 +2,7 @@
 import QtQuick
 
 Text {
-    property color textColor: "#9aa5ce"
+    property color textColor: "#98989D"
 
     width: parent ? parent.width : 200
     leftPadding: 10

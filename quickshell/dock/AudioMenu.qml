@@ -12,8 +12,8 @@ Popover {
     namespace: "qs-audio"
     cardWidth: 320
 
-    property color textColor: "#c0caf5"
-    property color accent: "#7aa2f7"
+    property color textColor: "#F5F5F7"
+    property color accent: "#BF5AF2"
 
     readonly property var sinks: Pipewire.nodes.values.filter(n => n.isSink && !n.isStream && n.audio)
     readonly property var current: Pipewire.defaultAudioSink
@@ -68,7 +68,7 @@ Popover {
             anchors.rightMargin: 10
             height: 6
             radius: 3
-            color: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.16)
+            color: Qt.rgba(1, 1, 1, 0.16)
 
             readonly property real value: menu.current && menu.current.audio ? Math.min(menu.current.audio.volume / menu.maxVolume, 1) : 0
 
@@ -129,7 +129,7 @@ Popover {
 
     MenuHeader {
         text: "Ausgabe"
-        textColor: "#9aa5ce"
+        textColor: "#98989D"
     }
 
     Repeater {

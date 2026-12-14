@@ -11,8 +11,8 @@ Popover {
     namespace: "qs-power"
     cardWidth: 250
 
-    property color textColor: "#c0caf5"
-    property color accent: "#7aa2f7"
+    property color textColor: "#F5F5F7"
+    property color accent: "#BF5AF2"
 
     // Neustart/Ausschalten/Abmelden brauchen einen zweiten Klick
     property string confirming: ""
