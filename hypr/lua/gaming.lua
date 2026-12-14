@@ -45,3 +45,43 @@ hl.window_rule({
     rounding    = 0,
     no_blur     = true,
 })
+
+-- Untapped.gg Companion (läuft im MTGA-Proton-Prefix, Klasse = steam_app_2141910):
+-- sonst landen die Fenster als Scroll-Spalten rechts neben MTGA außerhalb des Bildschirms.
+-- Eigener Desktop 4 auf dem Dell; "silent", damit der Fokus bei MTGA bleibt.
+hl.window_rule({
+    name    = "untapped-main",
+    match   = { class = "^steam_app_2141910$", title = "^Untapped\\.gg$" },
+    monitor = "HDMI-A-1",
+    workspace = "4 silent",
+    float   = true,
+    size    = { "monitor_w*0.6", "monitor_h*0.85" },
+    move    = { "monitor_w*0.2", "monitor_h*0.075" },
+})
+
+hl.window_rule({
+    name    = "untapped-player-deck",
+    match   = { class = "^steam_app_2141910$", title = "^Player Deck - Untapped\\.gg$" },
+    monitor = "HDMI-A-1",
+    workspace = "4 silent",
+    float   = true,
+    size    = { 340, "monitor_h*0.9" },
+    move    = { 10, "monitor_h*0.05" },
+})
+
+hl.window_rule({
+    name    = "untapped-opponent-deck",
+    match   = { class = "^steam_app_2141910$", title = "^Opponent Deck - Untapped\\.gg$" },
+    monitor = "HDMI-A-1",
+    workspace = "4 silent",
+    float   = true,
+    size    = { 340, "monitor_h*0.9" },
+    move    = { "monitor_w-350", "monitor_h*0.05" },
+})
+
+-- Overlay geht unter Wine/Wayland nicht sauber und würde MTGA verdecken → wegparken
+hl.window_rule({
+    name      = "untapped-overlay-hide",
+    match     = { class = "^steam_app_2141910$", title = "^Untapped\\.gg Overlay$" },
+    workspace = "special:untapped-overlay silent",
+})
