@@ -16,7 +16,7 @@ PACKAGES=(
     # Terminal & Dateien
     kitty dolphin
     # Desktop
-    dunst libnotify polkit
+    swaync libnotify polkit
     # Clipboard
     wl-clipboard cliphist
     # Audio (Waybar + Media-Keys)
@@ -107,7 +107,7 @@ install_configs() {
     link_config hypr
     link_config waybar
     link_config rofi
-    link_config dunst
+    link_config swaync
     mkdir -p "$HOME/.config/quickshell"
     ln -sfn "$REPO/quickshell/dock" "$HOME/.config/quickshell/dock"
     echo "  ~/.config/quickshell/dock -> $REPO/quickshell/dock"

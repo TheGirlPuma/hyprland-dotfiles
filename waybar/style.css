@@ -55,6 +55,7 @@ tooltip label {
 #custom-soundbar,
 #bluetooth,
 #network,
+#custom-notification,
 #clock,
 #custom-power,
 #custom-help {
@@ -163,3 +164,6 @@ window#waybar.empty #window {
 #custom-help:hover {
     background: alpha(@accent, 0.22);
 }
+
+#custom-notification { font-family: "JetBrainsMono Nerd Font"; }
+#custom-notification.notification { color: @accent_light; }

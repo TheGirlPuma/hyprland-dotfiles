@@ -23,6 +23,7 @@
             "custom/soundbar",
             "bluetooth",
             "network",
+            "custom/notification",
             "clock",
             "group/session"
         ]

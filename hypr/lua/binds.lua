@@ -29,6 +29,7 @@ hl.bind(mod("B"),           hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
 
 -- --- Fenster ---
 hl.bind(mod("Q"),           hl.dsp.window.close())
+hl.bind(mod("N"),           hl.dsp.exec_cmd("swaync-client -t -sw"))   -- Kontrollzentrum
 hl.bind(mod("V"),           chain(hl.dsp.window.float(), hl.dsp.window.center()))
 hl.bind(mod("P"),           hl.dsp.window.pin())
 hl.bind(mod("Up"),          hl.dsp.window.fullscreen({ mode = "maximized" }))

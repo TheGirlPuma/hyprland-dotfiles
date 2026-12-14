@@ -133,6 +133,23 @@
     },
 
     // macOS-Format: Do. 25. Sep. 14:30
+    // Kontrollzentrum (swaync): Glocke, Punkt bei neuen Mitteilungen
+    "custom/notification": {
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰂚",
+            "none": "󰂜",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛"
+        },
+        "tooltip": false,
+        "escape": true,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw"
+    },
+
     "clock": {
         "format": "{:%a. %d. %b. %H:%M}",
         "locale": "de_DE.UTF-8",

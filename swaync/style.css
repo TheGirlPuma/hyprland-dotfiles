@@ -1,0 +1,120 @@
+/* Tahoe Purple — Liquid-Glass-Mitteilungen und Kontrollzentrum
+   Gleiche Werte wie hypr/lua/colors.lua */
+@define-color glass      rgba(30, 30, 34, 0.55);
+@define-color glass_card rgba(44, 44, 46, 0.55);
+@define-color edge       rgba(255, 255, 255, 0.15);
+@define-color text       #F5F5F7;
+@define-color subtext    #98989D;
+@define-color accent     #BF5AF2;
+@define-color accent_lt  #DA8FFF;
+@define-color red        #FF453A;
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font";
+  color: @text;
+}
+
+/* ── Einzelne Mitteilung ── */
+.notification-row { outline: none; }
+.notification-row .notification-background { padding: 6px 8px; }
+
+.notification-row .notification-background .notification {
+  background: @glass;
+  border: 1px solid @edge;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 4px;
+}
+.notification.critical { border-color: alpha(@red, 0.7); }
+
+.notification-content { padding: 8px; }
+.notification-content .summary { font-weight: 700; font-size: 14px; }
+.notification-content .time { color: @subtext; font-size: 12px; }
+.notification-content .body { color: alpha(@text, 0.85); font-size: 13px; }
+.notification-content .image { border-radius: 10px; }
+
+.close-button {
+  background: alpha(white, 0.12);
+  border-radius: 100px;
+  min-width: 22px; min-height: 22px;
+  margin: 6px;
+  border: none;
+}
+.close-button:hover { background: @accent; }
+
+.notification-action {
+  background: alpha(white, 0.08);
+  border: 1px solid @edge;
+  border-radius: 10px;
+  margin: 4px;
+}
+.notification-action:hover { background: alpha(@accent, 0.35); }
+
+/* ── Kontrollzentrum ── */
+.control-center {
+  background: @glass;
+  border: 1px solid @edge;
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  padding: 10px;
+}
+.control-center .notification-row .notification-background .notification {
+  background: @glass_card;
+}
+
+.widget-title { margin: 6px 8px; font-size: 16px; font-weight: 700; }
+.widget-title > button {
+  background: alpha(white, 0.1);
+  border: 1px solid @edge;
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+.widget-title > button:hover { background: @accent; }
+
+/* Kacheln */
+.widget-buttons-grid {
+  background: @glass_card;
+  border: 1px solid @edge;
+  border-radius: 16px;
+  margin: 6px;
+  padding: 8px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: alpha(white, 0.1);
+  border: none;
+  border-radius: 100px;
+  min-width: 52px; min-height: 52px;
+  font-size: 20px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover,
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: @accent;
+}
+
+.widget-volume, .widget-dnd, .widget-mpris {
+  background: @glass_card;
+  border: 1px solid @edge;
+  border-radius: 16px;
+  margin: 6px;
+  padding: 10px 12px;
+}
+.widget-volume trough, .widget-mpris trough {
+  background: alpha(white, 0.15);
+  border-radius: 100px;
+  min-height: 6px;
+}
+.widget-volume highlight { background: @accent; border-radius: 100px; }
+.widget-volume slider { background: white; border-radius: 100px; min-width: 16px; min-height: 16px; }
+
+.widget-dnd > switch {
+  background: alpha(white, 0.15);
+  border-radius: 100px;
+  border: none;
+}
+.widget-dnd > switch:checked { background: @accent; }
+.widget-dnd > switch slider { background: white; border-radius: 100px; }
+
+.widget-mpris-player { border-radius: 12px; padding: 4px; }
+.widget-mpris-title { font-weight: 700; }
+.widget-mpris-subtitle { color: @subtext; }
