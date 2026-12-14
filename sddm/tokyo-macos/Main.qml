@@ -9,12 +9,12 @@ Rectangle {
     id: root
 
     // Tokyo Night — gleiche Werte wie hypr/conf.d/colors.conf
-    readonly property color bg: "#1a1b26"
-    readonly property color text: "#c0caf5"
-    readonly property color subtext: "#9aa5ce"
-    readonly property color blue: "#7aa2f7"
-    readonly property color purple: "#bb9af7"
-    readonly property color red: "#f7768e"
+    readonly property color bg: "#1C1C1E"
+    readonly property color text: "#F5F5F7"
+    readonly property color subtext: "#98989D"
+    readonly property color blue: "#BF5AF2"
+    readonly property color purple: "#DA8FFF"
+    readonly property color red: "#FF453A"
 
     readonly property string uiFont: "Inter"
     readonly property string iconFont: "JetBrainsMono Nerd Font"
@@ -85,10 +85,10 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0.0; color: Qt.rgba(0.1, 0.1, 0.15, 0.35) }
+            GradientStop { position: 0.0; color: Qt.rgba(0.11, 0.11, 0.12, 0.35) }
             GradientStop { position: 0.4; color: "transparent" }
             GradientStop { position: 0.75; color: "transparent" }
-            GradientStop { position: 1.0; color: Qt.rgba(0.1, 0.1, 0.15, 0.45) }
+            GradientStop { position: 1.0; color: Qt.rgba(0.11, 0.11, 0.12, 0.45) }
         }
     }
 
@@ -228,11 +228,11 @@ Rectangle {
             height: 36
             radius: height / 2
             anchors.horizontalCenter: parent.horizontalCenter
-            color: Qt.rgba(26 / 255, 27 / 255, 38 / 255, 0.45)
+            color: Qt.rgba(30 / 255, 30 / 255, 34 / 255, 0.45)
             border.width: 1
-            border.color: errorText.visible ? Qt.rgba(247 / 255, 118 / 255, 142 / 255, 0.7)
-                        : password.activeFocus ? Qt.rgba(122 / 255, 162 / 255, 247 / 255, 0.55)
-                        : Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.2)
+            border.color: errorText.visible ? Qt.rgba(1, 69 / 255, 58 / 255, 0.7)
+                        : password.activeFocus ? Qt.rgba(191 / 255, 90 / 255, 242 / 255, 0.7)
+                        : Qt.rgba(1, 1, 1, 0.15)
 
             Behavior on border.color { ColorAnimation { duration: 150 } }
 
@@ -357,9 +357,9 @@ Rectangle {
         height: 30
         width: sessionLabel.implicitWidth + 28
         radius: 15
-        color: sessionArea.containsMouse ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(26 / 255, 27 / 255, 38 / 255, 0.4)
+        color: sessionArea.containsMouse ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(30 / 255, 30 / 255, 34 / 255, 0.4)
         border.width: 1
-        border.color: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.15)
+        border.color: Qt.rgba(1, 1, 1, 0.15)
 
         Text {
             id: sessionLabel

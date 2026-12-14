@@ -18,9 +18,9 @@ Column {
         radius: 22
         color: area.pressed ? Qt.rgba(1, 1, 1, 0.3)
              : area.containsMouse ? Qt.rgba(1, 1, 1, 0.2)
-             : Qt.rgba(26 / 255, 27 / 255, 38 / 255, 0.4)
+             : Qt.rgba(30 / 255, 30 / 255, 34 / 255, 0.4)
         border.width: 1
-        border.color: Qt.rgba(192 / 255, 202 / 255, 245 / 255, 0.15)
+        border.color: Qt.rgba(1, 1, 1, 0.15)
         Behavior on color { ColorAnimation { duration: 120 } }
 
         Text {
