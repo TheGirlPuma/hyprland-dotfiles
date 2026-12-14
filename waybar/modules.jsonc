@@ -53,6 +53,7 @@
     },
 
     "tray": {
+        "ignore-list": ["discord", "Discord"],
         "spacing": 8,
         "icon-size": 15
     },

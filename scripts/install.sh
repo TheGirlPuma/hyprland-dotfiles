@@ -114,6 +114,7 @@ install_configs() {
     link_config kitty
     mkdir -p "$HOME/.local/share/applications"
     ln -sfn "$REPO/applications/claude-code.desktop" "$HOME/.local/share/applications/claude-code.desktop"
+    ln -sfn "$REPO/applications/einstellungen.desktop" "$HOME/.local/share/applications/einstellungen.desktop"
 
     chmod +x "$REPO/hypr/scripts"/*.sh "$REPO/scripts"/*.sh
     chmod +x "$REPO/waybar/scripts"/*.sh "$REPO/waybar/scripts"/*.py 2>/dev/null || true

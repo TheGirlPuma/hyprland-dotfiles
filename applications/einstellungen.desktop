@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Einstellungen
+Comment=Darstellung, Ton, Bluetooth, WLAN
+Exec=sh -c "$HOME/.config/hypr/scripts/settings-menu.sh"
+Icon=systemsettings
+Terminal=false
+Categories=Settings;
