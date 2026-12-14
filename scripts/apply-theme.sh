@@ -21,17 +21,17 @@ if command -v kvantummanager >/dev/null && [[ -d /usr/share/Kvantum/WhiteSur ]];
     conf="$HOME/.config/qt6ct/qt6ct.conf"
     mkdir -p "$(dirname "$conf")"
     printf '[Appearance]\nstyle=kvantum\nicon_theme=WhiteSur-dark\ncustom_palette=true\ncolor_scheme_path=%s\n' \
-        "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/qt6ct/colors/TokyoNight.conf" > "$conf"
-    echo "  qt6ct: Stil kvantum, Palette Tokyo Night"
+        "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/qt6ct/colors/TahoePurple.conf" > "$conf"
+    echo "  qt6ct: Stil kvantum, Palette Tahoe Purple"
 fi
 
 # KDE-Apps (Dolphin, Ark …) lesen ihre Farben aus kdeglobals — sonst Breeze hell = dunkle Schrift
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p "$HOME/.local/share/color-schemes"
-ln -sfn "$REPO/kde/TokyoNight.colors" "$HOME/.local/share/color-schemes/TokyoNight.colors"
-if [[ ! -e "$HOME/.config/kdeglobals" ]] || grep -q '^ColorScheme=TokyoNight' "$HOME/.config/kdeglobals"; then
-    cp "$REPO/kde/TokyoNight.colors" "$HOME/.config/kdeglobals"
-    echo "  KDE-Farbschema = Tokyo Night"
+ln -sfn "$REPO/kde/TahoePurple.colors" "$HOME/.local/share/color-schemes/TahoePurple.colors"
+if [[ ! -e "$HOME/.config/kdeglobals" ]] || grep -qE '^ColorScheme=(TokyoNight|TahoePurple)' "$HOME/.config/kdeglobals"; then
+    cp "$REPO/kde/TahoePurple.colors" "$HOME/.config/kdeglobals"
+    echo "  KDE-Farbschema = Tahoe Purple"
 fi
 # Dolphin setzt außerhalb von Plasma sonst Breeze hell
-command -v kwriteconfig6 >/dev/null && kwriteconfig6 --file dolphinrc --group UiSettings --key ColorScheme TokyoNight
+command -v kwriteconfig6 >/dev/null && kwriteconfig6 --file dolphinrc --group UiSettings --key ColorScheme TahoePurple
