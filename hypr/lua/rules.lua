@@ -50,9 +50,9 @@ hl.window_rule({
 -- --- Blur hinter Leiste, Dock, Launcher, Benachrichtigungen ---
 hl.layer_rule({
     name  = "blur-shell",
-    match = { namespace = "^(waybar|qs-dock|rofi|notifications|qs-power|qs-audio)$" },
+    match = { namespace = "^(waybar|qs-dock|rofi|notifications|qs-power|qs-audio|qs-network|swaync-control-center|swaync-notification-window)$" },
     blur  = true,
-    ignore_alpha = 0.2,
+    ignore_alpha = 0.1,
 })
 
 hl.layer_rule({

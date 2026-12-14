@@ -1,16 +1,19 @@
--- Tokyo Night — einzige Farbquelle für Hyprland.
--- Gleiche Werte: waybar/colors.css, rofi/spotlight-dark.rasi, nwg-dock-hyprland/style.css, dunst/dunstrc
+-- Tahoe Purple — einzige Farbquelle für Hyprland (macOS-Dunkelgrau + Lila).
+-- Gleiche Werte: waybar/colors.css, rofi/spotlight-dark.rasi, swaync/style.css,
+-- quickshell/dock/shell.qml, kitty/kitty.conf, sddm/tokyo-macos
 
 return {
-    bg       = "rgb(1a1b26)",
-    surface  = "rgb(24283b)",
-    outline  = "rgb(414868)",
-    text     = "rgb(c0caf5)",
-    blue     = "rgb(7aa2f7)",
-    purple   = "rgb(bb9af7)",
-    red      = "rgb(f7768e)",
+    bg          = "rgb(1c1c1e)",
+    surface     = "rgb(2c2c2e)",
+    outline     = "rgb(3a3a3c)",
+    text        = "rgb(f5f5f7)",
+    subtext     = "rgb(98989d)",
+    accent      = "rgb(bf5af2)",
+    accentLight = "rgb(da8fff)",
+    red         = "rgb(ff453a)",
+    green       = "rgb(30d158)",
 
-    -- Rahmen: dünn und dezent wie bei macOS
-    borderActive   = "rgba(7aa2f766)",
-    borderInactive = "rgba(41486833)",
+    -- Rahmen: dünn und dezent wie bei macOS, aktives Fenster mit Lila-Hauch
+    borderActive   = "rgba(bf5af266)",
+    borderInactive = "rgba(ffffff14)",
 }
